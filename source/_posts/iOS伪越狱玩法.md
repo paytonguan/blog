@@ -839,7 +839,8 @@ https://github.com/leminlimez/Pocket-Poster
 # MuteOTA，屏蔽系统更新
 https://pan.quark.cn/s/8da2bd207793
 
-# EnsWilde，禁用通话录音提示音，支持iOS 18.1-26.1和iOS 26.2 Beta1
+# EnsWilde，禁用通话录音提示音
+# 支持iOS 18.1-26.1和iOS 26.2 Beta1
 https://github.com/YangJiiii/EnsWilde
 
 # FilzaJailedDS，文件管理器
@@ -853,6 +854,81 @@ https://github.com/khanhduytran0/SparseBox
 # AppRetro，App降级/升级工具
 # 支持iOS 17.0-18.7.1，26.0-26.0.1
 https://pan.quark.cn/s/91f5b0e5c0d6
+
+# WQManager，App数据管理、备份恢复，清理缓存工具
+# 支持iOS 26.0-26.7.2，iOS 27.0 - 27.2.1，iOS 27.3 Beta1
+https://github.com/hseons/WQManager
+
+# WQFiles，文件浏览器
+# 支持iOS 26.0-26.7.2，iOS 27.0 - 27.2.1，iOS 27.3 Beta1
+https://github.com/kolbicz/WQFiles
+
+# PortQuarry，运行iOS 6系统模拟器
+https://github.com/atomsprout/portquarry
+
+# Husk，安装和运行安卓的应用、游戏
+https://github.com/Leviidev/Husk
+
+# Henge，运行macOS
+https://github.com/Leviidev/Henge
+
+# AirBeep，静音系统内置的通话录音提示音
+# 支持 iOS 18.0 -iOS 27.2 Beta2
+https://github.com/LinkPass888/AirBeep
+
+# Debs，添加越狱源下载 deb 安装包和提取 dylib 文件
+https://pan.quark.cn/s/dd0c23c5fceb
+
+# MiniWatts，查看电池与充电信息
+https://github.com/ResistanceTo/MiniWatts
+
+# Erosion，MobileGestalt 编辑，自定义动态壁纸等
+https://github.com/jailbreakdotparty/Erosion
+
+# iPadn，应用降级，下载 IPA 包
+https://github.com/mengangs/ipadn
+
+# 两仪 Twoyi，运行一个独立的 Android 系统
+https://twoyi.app/zh/
+
+# Andarium，运行一个独立的 Android 系统
+https://andarium.net/
+
+# WQToolkit，文件浏览器，清理缓存，查看设备信息，MobileGestalt 编辑器，跨应用透视功能
+# 支持iOS 26.0-26.7.2，iOS 27.0 - 27.2.1，iOS 27.3 Beta1
+https://github.com/MchinaMd57764/WQToolkit
+
+# Regitela，开启/关闭监督模式
+# 支持iOS 26.0-26.7.2，iOS 27.0 - 27.2.1，iOS 27.3 Beta1
+https://github.com/ichitaso/Regitela
+
+# GestaltX，MobileGestalt 编辑工具
+# 支持iOS 26.0-26.7.2，iOS 27.0 - 27.2.1，iOS 27.3 Beta1
+https://github.com/huami1314/GestaltX
+
+# AirliftSilence，去除通话录音提示音
+# 支持 iOS 18.0 - iOS 27.2 Beta2
+https://github.com/YiHoooong/AirliftSilence
+
+# 开幕 Camlo，动态壁纸工具
+# 支持iOS 26.0-26.7.2，iOS 27.0 - 27.2.1，iOS 27.3 Beta1
+https://github.com/Kianuni/Camlo
+
+# FilzaSlop，文件管理器
+# 支持 iOS 18、 iOS 26、以及 iOS 27 Beta 1–4
+https://github.com/0xjohnnydev/FilzaSlop
+
+# mond，MobileGestalt 编辑工具
+# 支持iOS 26.0-26.7.2，iOS 27.0 - 27.2.1，iOS 27.3 Beta1
+https://github.com/rooootdev/mond
+
+# AirCard，修改 Apple Wallet 卡片
+# 支持iOS 26.0-26.7.2，iOS 27.0 - 27.2.1，iOS 27.3 Beta1
+https://github.com/Mak5er/AirCard
+
+# 3105，文件管理器、支持补丁替换、清理缓存、壁纸更换
+# 支持iOS 26.0-26.7.2，iOS 27.0 - 27.2.1，iOS 27.3 Beta1
+https://github.com/YangJiiii/3105
 ```
 
 ## 技巧与资源
@@ -956,6 +1032,9 @@ https://github.com/opa334/u0Launcher/releases
 # 部分App会通过检查Url Scheme查看是否安装Filza以判断当前是否越狱
 # 此时可使用无Url Scheme版本
 https://www.tigisoftware.com/default/?p=439
+
+# Fila，文件管理器
+https://github.com/owngoal-dev/Fila
 
 # Apps Manager
 https://www.tigisoftware.com/default/?p=435
@@ -1160,6 +1239,12 @@ https://pan.quark.cn/s/35cf8db5eabd
 
 # CellularInfo，蜂窝网络诊断与分析工具
 https://github.com/DevelopCubeLab/CellularInfo
+
+# WrapPin，虚拟定位
+https://github.com/suversal/WrapPin
+
+# iap2loc，虚拟定位
+https://github.com/D1ngtalk/iap2loc
 ```
 
 ## Coruna专用
@@ -1372,3 +1457,26 @@ https://github.com/leminlimez/CowabungaLite
 > [好消息！iOS 26.0.1 PerfScan 电池助手已发布](https://mp.weixin.qq.com/s/OkU2FmPElsvcHm2HZQ_iKw)  
 > [来啦！iOS 26.0.1 Filza 2.1 管理器，终于可改应用](https://mp.weixin.qq.com/s/fIPers-Z5_P5N8RM4xtT4A)  
 > [降级来了，支持 26！](https://mp.weixin.qq.com/s/_IEhjwYxu28zVrW2YmNAUg)  
+> [WQM 更新，新增多个内容!！](https://mp.weixin.qq.com/s/TSy7NyH74K6sElJjWxDsHw) 
+> [全新彩色 WQF，支持 iOS 27.2.1！](https://mp.weixin.qq.com/s/wLMjAoHhoo6fFcFXl0KTNw) 
+> [iPhone 运行双系统，一键“降到”老系统！](https://mp.weixin.qq.com/s/okVPOMtpEP9667jYjzFJdg) 
+> [新工具，iPhone 运行安卓！](https://mp.weixin.qq.com/s/gQv2-MvreCQ5zM-mtkF8rQ) 
+> [别看 Android 系统，iPhone 运行 macOS 也很快](https://mp.weixin.qq.com/s/wMuT7lxOO2YT6MsZKYC4Xg) 
+> [终于好了，完美配对！](https://mp.weixin.qq.com/s/csmohtwRfA7xVC2BnQ65gQ) 
+> [巨魔搭档更新！](https://mp.weixin.qq.com/s/_EVL3hZ7it5BkhCzBAWHFw) 
+> [新增悬浮读数！](https://mp.weixin.qq.com/s/bxLUfJdxAOpgzqVzf-ST3A) 
+> [新鲜工具，无需越狱+巨魔！](https://mp.weixin.qq.com/s/tkWaIh_6nmE_ZHG_biAwWw) 
+> [流弊，最强降级神器 iPadn！](https://mp.weixin.qq.com/s/6wPKl6DwxwW4Y3O-PcS14g) 
+> [两仪，在 iPhone 运行安卓，只需 iOS 15！](https://mp.weixin.qq.com/s/WamA-7Ndk9XZCtyVonIFMQ) 
+> [全新 WQT 发布，支持透视功能！](https://mp.weixin.qq.com/s/yCrJrL4V3Fx2EvYR7k6LiQ) 
+> [牛X，在 iPhone 上，装一整套安卓系统！](https://mp.weixin.qq.com/s/boVhmFrkH3hobdd4R7Ul5g) 
+> [大佬给力，iOS 27 终于可以关闭了！](https://mp.weixin.qq.com/s/meE__x5qIZ8O23r6d7WtOA) 
+> [大佬发布漏洞，全新工具，支持 iOS 27.2！](https://mp.weixin.qq.com/s/_-UoysZ5-KX9yKP_iuMW4g) 
+> [空途寂，配对成功，一键检测！](https://mp.weixin.qq.com/s/TwqLyLuNJX77gKXshIzmOA) 
+> [牛X，新鲜工具，开幕 Camlo！](https://mp.weixin.qq.com/s/TqU7uUpPm86nOE6QxmnuqQ) 
+> [大佬发布，全新工具！](https://mp.weixin.qq.com/s/EDfrxZQrg-XNndwR68Z0-A) 
+> [全新工具，无需越狱，无需巨魔！](https://mp.weixin.qq.com/s/oIyRRIVlPIkFe7S3EORGAA) 
+> [好东西！iOS 27.0 Airlift 新沙盒漏洞，实测能修改](https://mp.weixin.qq.com/s/xuCKHYt_Q1hFtvux9jwSRw) 
+> [炸裂！iOS 27.0 beta 4 清理工具发布，真能清理](https://mp.weixin.qq.com/s/Aj8e_Z8HMq24Eqx1i6GDdA) 
+> [全新文件管理器，现已发布！](https://mp.weixin.qq.com/s/37CyjSxVx1dcZS7hh8D4Iw) 
+

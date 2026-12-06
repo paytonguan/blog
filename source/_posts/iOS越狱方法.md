@@ -21,39 +21,40 @@ iOS 越狱工具的适用范围与使用方法。
 
 完美越狱指的是设备重启后依旧是越狱状态。不完美越狱指的是设备重启后会恢复到未越狱环境，需要使用越狱工具重新激活环境。iOS 9.3 以后均为不完美越狱。
 
-|             应用            |    基板    | 设备要求 |                   系统范围                   | 有根/无根越狱 |
-|-----------------------------|------------|----------|----------------------------------------------|---------------|
-| Relaxin                     |            |          | 17.0–17.3.1                                  | 无根          |
-| Dopamine                    |            | A12-A15  | 15.0-15.4.1                                  | 无根          |
-| XinaA15                     |            | A12-A15  | 15.0-15.1.1                                  | 无根          |
-| SaiGon                      |            | A9-A11   | 15.0-15.8.2                                  | 无根          |
-| Def1nit3lyN0tAJa1lbr3akTool |            | iPhone X | 15.7 & 16.5                                  | 无根          |
-| NekoJB                      |            | A9-A11   | 15.0-15.7.6                                  |               |
-| Palera1n                    |            | A8-A11   | 15.0-16.4.1                                  |               |
-| Checkra1n                   | Substrate  | A7-A11   | 12.3-14+                                     |               |
-| Taurine                     |            |          | 14+                                          |               |
-| Odyssey                     |            | A9-A13   | 13.0-13.7                                    |               |
-| Unc0ver                     | Substitute | A7-A13   | 12.0-12.2，12.4-14.3，14.3-14.5.1，14.6-14.8 |               |
-| Chimera                     | Substitute | 64位设备 | 12.0-12.2，12.4                              |               |
-| Electra                     | Substitute | 64位设备 | 11.0-11.4.1                                  |               |
-| Th0r                        |            | 64位设备 | 11.2-11.3.1                                  |               |
-| DoubleH3lix                 |            | 64位设备 | 10.0-10.3.3                                  |               |
-| Meridian                    |            | 64位设备 | 10.0-10.3.3                                  |               |
-| Socket                      |            | 32位设备 | 10.x                                         |               |
-| H3lix                       |            | 32位设备 | 10.0-10.3.3                                  |               |
-| Yalu                        |            | 64位设备 | 10.1-10.2                                    |               |
-| Phoenix                     |            | 32位设备 | 9.1-9.3.6                                    |               |
-| kok3shi9                    |            | 64位设备 | 9.2-9.3.5                                    |               |
-| 叉叉助手                    |            | 64位设备 | 9.2-9.3.3                                    |               |
-| Jailbrea me                 |            | 32位设备 | 9.1-9.3.4                                    |               |
-| Carbon                      |            | 32位设备 | 8.0-9.3.6                                    |               |
-| wtfis                       |            | 64位设备 | 8.0-8.4.1                                    |               |
-| EverPwnage                  |            | 32位设备 | 8.0-9.0.2                                    |               |
-| EtasonJB                    |            | 32位设备 | 8.0-8.4.1                                    |               |
-| Pangu                       |            |          | 7.0-7.1.2                                    |               |
-| P0sixspwn                   |            |          | 6.0-6.1.6                                    |               |
-| RedSn0w                     |            |          | 5.0-5.1.1                                    |               |
-| Greenp0sion                 |            |          | 4.0-4.3.5                                    |               |
+|             应用            |    基板    |    设备要求   |                   系统范围                   | 有根/无根越狱 |
+|-----------------------------|------------|---------------|----------------------------------------------|---------------|
+| doublera1n                  |            | iPhone 11/SE2 | 27.0-27.2                                    |               |
+| Relaxin                     |            |               | 17.0–17.3.1                                  | 无根          |
+| Dopamine                    |            | A12-A15       | 15.0-15.4.1                                  | 无根          |
+| XinaA15                     |            | A12-A15       | 15.0-15.1.1                                  | 无根          |
+| SaiGon                      |            | A9-A11        | 15.0-15.8.2                                  | 无根          |
+| Def1nit3lyN0tAJa1lbr3akTool |            | iPhone X      | 15.7 & 16.5                                  | 无根          |
+| NekoJB                      |            | A9-A11        | 15.0-15.7.6                                  |               |
+| Palera1n                    |            | A8-A11        | 15.0-16.4.1                                  |               |
+| Checkra1n                   | Substrate  | A7-A11        | 12.3-14+                                     |               |
+| Taurine                     |            |               | 14+                                          |               |
+| Odyssey                     |            | A9-A13        | 13.0-13.7                                    |               |
+| Unc0ver                     | Substitute | A7-A13        | 12.0-12.2，12.4-14.3，14.3-14.5.1，14.6-14.8 |               |
+| Chimera                     | Substitute | 64位设备      | 12.0-12.2，12.4                              |               |
+| Electra                     | Substitute | 64位设备      | 11.0-11.4.1                                  |               |
+| Th0r                        |            | 64位设备      | 11.2-11.3.1                                  |               |
+| DoubleH3lix                 |            | 64位设备      | 10.0-10.3.3                                  |               |
+| Meridian                    |            | 64位设备      | 10.0-10.3.3                                  |               |
+| Socket                      |            | 32位设备      | 10.x                                         |               |
+| H3lix                       |            | 32位设备      | 10.0-10.3.3                                  |               |
+| Yalu                        |            | 64位设备      | 10.1-10.2                                    |               |
+| Phoenix                     |            | 32位设备      | 9.1-9.3.6                                    |               |
+| kok3shi9                    |            | 64位设备      | 9.2-9.3.5                                    |               |
+| 叉叉助手                    |            | 64位设备      | 9.2-9.3.3                                    |               |
+| Jailbrea me                 |            | 32位设备      | 9.1-9.3.4                                    |               |
+| Carbon                      |            | 32位设备      | 8.0-9.3.6                                    |               |
+| wtfis                       |            | 64位设备      | 8.0-8.4.1                                    |               |
+| EverPwnage                  |            | 32位设备      | 8.0-9.0.2                                    |               |
+| EtasonJB                    |            | 32位设备      | 8.0-8.4.1                                    |               |
+| Pangu                       |            |               | 7.0-7.1.2                                    |               |
+| P0sixspwn                   |            |               | 6.0-6.1.6                                    |               |
+| RedSn0w                     |            |               | 5.0-5.1.1                                    |               |
+| Greenp0sion                 |            |               | 4.0-4.3.5                                    |               |
 
 低版本的越狱可以用爱思助手。
 
@@ -69,10 +70,17 @@ https://cydia-app.com/
 https://apporanges.lanzoui.com/b0cfcmzwj
 ```
 
+# doublera1n
+
+```
+https://github.com/34306/doublera1n
+```
+
 # Relaxin
 
 ```
 https://owngoal.dev/relaxin
+https://github.com/OwnGoalStudio/Relaxin
 ```
 
 # Dopamine
@@ -677,3 +685,4 @@ https://github.com/dualra1n/dualra1n
 > [一键完美越狱工具发布 ，无需电脑！](https://mp.weixin.qq.com/s/eH9j5pFAFpsgtX4WTUngLA)  
 > [Carbon 发布！](https://mp.weixin.qq.com/s/iqgfUCPeuDBh_P5JFMf5IQ)  
 > [Relaxin 更新了！](https://mp.weixin.qq.com/s/FdBfZW86fzSa6apwx8dfQg)  
+> > [iOS 27 越狱工具发布，仅支持老古董设备！](https://mp.weixin.qq.com/s/bfSar-i5bHjCfmlHMatXMA) 

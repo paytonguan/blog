@@ -12,6 +12,17 @@ Android 刷机、Root 与 ROM 相关的高级使用指南。
 
 <!-- more -->
 
+# TODOS
+
+## Android刷入iOS
+
+```
+# Redmi Note 12 4G刷入iOS16
+github.com/MakrSas/ios-topaz/tree/topaz
+
+# HTC HD2 Leo（Qualcomm QSD8250）刷入iOS7
+pixeldrain.com/u/jnBDwb5c
+```
 
 # 基本知识
 

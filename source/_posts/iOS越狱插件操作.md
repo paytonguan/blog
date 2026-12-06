@@ -288,6 +288,7 @@ https://havoc.app/
 | LSLyrics                 | 锁屏卡拉OK                                       |
 | Rune                     | 屏幕底部呼出快捷面板                             |
 | Zeppelin Reborn          | 自定义运营商                                     |
+| Sevenfold                | 自签IPA                                          |
 
 ## Limneos源
 
@@ -481,12 +482,13 @@ https://github.com/NoisyFlake
 https://b4db1r3.github.io/d3vr3p0/
 ```
 
-|    插件    |                作用                |
-|------------|------------------------------------|
-| OCD        | 角标和名称自适应图标颜色           |
-| tappy      | 单击或双击状态栏时间显示自定义日期 |
-| Tako       | 锁屏通知聚合                       |
-| CozyBadges | 角标个性化颜色                     |
+|           插件           |                作用                |
+|--------------------------|------------------------------------|
+| OCD                      | 角标和名称自适应图标颜色           |
+| tappy                    | 单击或双击状态栏时间显示自定义日期 |
+| Tako                     | 锁屏通知聚合                       |
+| CozyBadges               | 角标个性化颜色                     |
+| ReProvision Reborn Again | 自签IPA                            |
 
 ## Maxiwee源
 
@@ -1700,6 +1702,8 @@ https://iosdumpzzz.github.io/iosdump.repo/
 | Zone         | 动态壁纸           |
 | CustomCallBg | 自定义通话背景     |
 | TrollCM      | 触摸轨迹           |
+| AppData      |                    |
+| FreeGrid     | 桌面图标随意摆放   |
 
 
 ## 乌龙工作室源
@@ -1717,6 +1721,7 @@ https://apt.82flex.com
 | Write Now        | 写作助手                                      |
 | 禁字决           | 禁止App摇一摇跳转                             |
 | Unseen           | 降低App对截图、录屏和隐藏图层标记的感知与干扰 |
+| Touch-Viz        | 触摸显示轨迹                                  |
 
 ## DXCOOL223源
 
@@ -1747,6 +1752,16 @@ https://apt.tinyapps.cn/
 |   插件   |              作用              |
 |----------|--------------------------------|
 | 连个锤子 | 修复越狱后国行设备无法联网问题 |
+
+##
+
+```
+https://barabadev.com/
+```
+
+|       插件      |     作用    |
+|-----------------|-------------|
+| Cydia Installer | Cydia重制版 |
 
 ## Sparcave源
 
@@ -2314,6 +2329,9 @@ https://www.123pan.com/s/vgn0Vv-XchFv.html
 
 # MilkyWayReborn，分屏插件
 https://github.com/34306/MilkyWayReborn
+
+# DuoBar，基于iPhone Duo风格的信号电池环
+https://github.com/34306/DuoBar
 ```
 
 # 插件操作
@@ -2566,3 +2584,10 @@ https://github.com/34306/MilkyWayReborn
 > [iPhone 分屏，免费！](https://mp.weixin.qq.com/s/ITTktNCelTpuZ4hNAxoStw)  
 > [官方源，作者源，第一期](https://mp.weixin.qq.com/s/4ZP5V6J_4ZC6vR89adbLsg)  
 > [流弊，低系统，用上 iOS 18+ 控制！](https://mp.weixin.qq.com/s/AHwhJu9uLSr-W9nNCLapMA)  
+> [Cydia 复活了！](https://mp.weixin.qq.com/s/fpz7mK0N1UyJnHZEkQbWCA) 
+> [神级，中文，免费！](https://mp.weixin.qq.com/s/BxiaSpbNJhDWdnWHmazlzQ) 
+> [老设备，一键用上 Duo 状态圆环！](https://mp.weixin.qq.com/s/hxYekbyS60Y1C_Qaz1oaxA) 
+> [无需更新系统，图标随意摆！](https://mp.weixin.qq.com/s/RaM5LmZZKUSuBxJl7k5aEw) 
+> [大佬宣布，现已免费！](https://mp.weixin.qq.com/s/KPAH05mRXvdMroEyo-vH2w) 
+> [全新七倍，无限续命，再见了掉签！](https://mp.weixin.qq.com/s/NT7x4zSXbIG45zujf2O8yg) 
+> [无限续命，再见掉签！](https://mp.weixin.qq.com/s/PXYiBB27qYVPF4CoaVqk6g) 

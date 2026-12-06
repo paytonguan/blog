@@ -13,6 +13,14 @@ iOS 硬件、系统与操作相关的使用技巧，以及模拟器和资源收�
 
 <!-- more -->
 
+# TODOS
+
+```
+# 通过网络访问 iOS 进行 pentest 应用和调试
+https://github.com/Lakr233/vphone-cli
+https://github.com/34306/vphone-web
+```
+
 # 资料与工具
 
 ## 其它

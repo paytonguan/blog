@@ -17,6 +17,12 @@ iOS 越狱后的使用指南，包括应用商店、补丁软件、游戏修改�
 
 应用商店可在Cydia/Sileo通过插件的方式安装。
 
+## Irisin
+
+```
+https://github.com/Lakr233/Irisin
+```
+
 ## Zebra
 
 作者源如下。
@@ -808,3 +814,5 @@ https://www.bilibili.com/read/cv12153485/
 > [王者荣耀修改教程（5）](https://mp.weixin.qq.com/s/21gSod8io0L4ygYIK2C0vg)  
 > [王者荣耀修改教程（合集）](https://mp.weixin.qq.com/mp/appmsgalbum?action=getalbum&__biz=MzA5OTU0MTE1MQ==&scene=1&album_id=1318325233564172288#wechat_redirect)  
 > [iOS越狱教程-内存基址修改器的神奇之处(十三)](https://mp.weixin.qq.com/s/IY3t96fbzfTybupXzuY5uA)  
+> [全新 Irisin，现已登场！](https://mp.weixin.qq.com/s/YGxLBQ8QU1t1O6qxYCH7zg) 
+
