@@ -929,6 +929,9 @@ https://github.com/Mak5er/AirCard
 # 3105，文件管理器、支持补丁替换、清理缓存、壁纸更换
 # 支持iOS 26.0-26.7.2，iOS 27.0 - 27.2.1，iOS 27.3 Beta1
 https://github.com/YangJiiii/3105
+
+# MetricMeasurement，系统进程监视器
+https://github.com/abooodix0/SysMetricMeasurement
 ```
 
 ## 技巧与资源
@@ -1479,4 +1482,5 @@ https://github.com/leminlimez/CowabungaLite
 > [好东西！iOS 27.0 Airlift 新沙盒漏洞，实测能修改](https://mp.weixin.qq.com/s/xuCKHYt_Q1hFtvux9jwSRw) 
 > [炸裂！iOS 27.0 beta 4 清理工具发布，真能清理](https://mp.weixin.qq.com/s/Aj8e_Z8HMq24Eqx1i6GDdA) 
 > [全新文件管理器，现已发布！](https://mp.weixin.qq.com/s/37CyjSxVx1dcZS7hh8D4Iw) 
+> [新玩具，度衡，无需越狱！](https://mp.weixin.qq.com/s/bsk2xXaielwJvfPwLXVcZQ) 
 
