@@ -133,11 +133,9 @@ deploy:
   branch: master
 
 # Backup
-backup:
-  type: git     
-  message: backup for hexo blog
-  repository:  
-    github: https://github.com/paytonguan/blog.git,source
+## 备份由 scripts/backup.js 提供（hexo b / hexo backup），只推源码到 origin/source。
+## 原 hexo-git-backup 插件已移除：它固定执行 git push master:source --force，
+## 会把 master 分支的站点 HTML 覆盖到 source 源码分支。
 
 search:
   path: search.xml
