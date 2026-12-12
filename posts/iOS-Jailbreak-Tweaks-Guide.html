@@ -1,0 +1,4302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
+<meta name="theme-color" content="#000">
+<meta name="generator" content="Hexo 6.3.0">
+  <link rel="apple-touch-icon" sizes="180x180" href="/blog/images/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/blog/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/blog/images/favicon-16x16.png">
+  <link rel="mask-icon" href="/blog/images/logo.svg" color="#000">
+
+<link rel="stylesheet" href="/blog/css/main.css">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noto Serif SC:300,300italic,400,400italic,700,700italic|Roboto Slab:300,300italic,400,400italic,700,700italic&display=swap&subset=latin,latin-ext">
+<link rel="stylesheet" href="/blog/lib/font-awesome/css/all.min.css">
+
+<script id="hexo-configurations">
+    var NexT = window.NexT || {};
+    var CONFIG = {"hostname":"paytonguan.github.io","root":"/blog/","scheme":"Pisces","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":true,"show_result":false,"style":"mac"},"back2top":{"enable":true,"sidebar":true,"scrollpercent":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":true,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":true,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":true},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"fadeIn","post_body":"fadeIn","coll_header":"fadeIn","sidebar":"fadeIn"}},"path":"search.xml"};
+  </script>
+
+  <meta name="description" content="iOS 越狱插件的来源、操作与常用插件整理。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="iOS 越狱插件操作">
+<meta property="og:url" content="https://paytonguan.github.io/blog/posts/iOS-Jailbreak-Tweaks-Guide.html">
+<meta property="og:site_name" content="Payton&#39;s blog">
+<meta property="og:description" content="iOS 越狱插件的来源、操作与常用插件整理。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://paytonguan.github.io/blog/posts/iOS-Jailbreak-Tweaks-Guide/topic.jpg">
+<meta property="article:published_time" content="2020-02-22T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-11T17:40:33.676Z">
+<meta property="article:author" content="Payton">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://paytonguan.github.io/blog/posts/iOS-Jailbreak-Tweaks-Guide/topic.jpg">
+
+<link rel="canonical" href="https://paytonguan.github.io/blog/posts/iOS-Jailbreak-Tweaks-Guide.html">
+
+
+<script id="page-configurations">
+  // https://hexo.io/docs/variables.html
+  CONFIG.page = {
+    sidebar: "",
+    isHome : false,
+    isPost : true,
+    lang   : 'zh-CN'
+  };
+</script>
+
+  <title>iOS 越狱插件操作 | Payton's blog</title>
+  
+
+
+
+
+
+
+  <noscript>
+  <style>
+  .use-motion .brand,
+  .use-motion .menu-item,
+  .sidebar-inner,
+  .use-motion .post-block,
+  .use-motion .pagination,
+  .use-motion .comments,
+  .use-motion .post-header,
+  .use-motion .post-body,
+  .use-motion .collection-header { opacity: initial; }
+
+  .use-motion .site-title,
+  .use-motion .site-subtitle {
+    opacity: initial;
+    top: initial;
+  }
+
+  .use-motion .logo-line-before i { left: initial; }
+  .use-motion .logo-line-after i { right: initial; }
+  </style>
+</noscript>
+
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="container use-motion">
+    <div class="headband"></div>
+
+    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏">
+      <span class="toggle-line toggle-line-first"></span>
+      <span class="toggle-line toggle-line-middle"></span>
+      <span class="toggle-line toggle-line-last"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/blog/" class="brand" rel="start">
+      <span class="logo-line-before"><i></i></span>
+      <h1 class="site-title">Payton's blog</h1>
+      <span class="logo-line-after"><i></i></span>
+    </a>
+      <p class="site-subtitle" itemprop="description">Somewhere leisure.</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+
+<nav class="site-nav">
+  <ul id="menu" class="main-menu menu">
+        <li class="menu-item menu-item-home">
+
+    <a href="/blog/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a>
+
+  </li>
+        <li class="menu-item menu-item-archives">
+
+    <a href="/blog/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a>
+
+  </li>
+        <li class="menu-item menu-item-categories">
+
+    <a href="/blog/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a>
+
+  </li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+        <div class="search-header">
+  <span class="search-icon">
+    <i class="fa fa-search"></i>
+  </span>
+  <div class="search-input-container">
+    <input autocomplete="off" autocapitalize="off"
+           placeholder="搜索..." spellcheck="false"
+           type="search" class="search-input">
+  </div>
+  <span class="popup-btn-close">
+    <i class="fa fa-times-circle"></i>
+  </span>
+</div>
+<div id="search-result">
+  <div id="no-result">
+    <i class="fa fa-spinner fa-pulse fa-5x fa-fw"></i>
+  </div>
+</div>
+
+    </div>
+  </div>
+
+</div>
+    </header>
+
+    
+
+
+    <main class="main">
+      <div class="main-inner">
+        <div class="content-wrap">
+          
+
+          <div class="content post posts-expand">
+            
+
+    
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://paytonguan.github.io/blog/posts/iOS-Jailbreak-Tweaks-Guide.html">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/blog/images/avatar.gif">
+      <meta itemprop="name" content="Payton">
+      <meta itemprop="description" content="Somewhere leisure.">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Payton's blog">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          iOS 越狱插件操作
+        </h1>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-calendar"></i>
+              </span>
+              <span class="post-meta-item-text">发表于</span>
+
+              <time title="创建时间：2020-02-23 00:00:00" itemprop="dateCreated datePublished" datetime="2020-02-23T00:00:00+08:00">2020-02-23</time>
+            </span>
+              <span class="post-meta-item">
+                <span class="post-meta-item-icon">
+                  <i class="far fa-calendar-check"></i>
+                </span>
+                <span class="post-meta-item-text">更新于</span>
+                <time title="修改时间：2026-12-12 01:40:33" itemprop="dateModified" datetime="2026-12-12T01:40:33+08:00">2026-12-12</time>
+              </span>
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-folder"></i>
+              </span>
+              <span class="post-meta-item-text">分类于</span>
+                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+                  <a href="/blog/categories/iOS/" itemprop="url" rel="index"><span itemprop="name">iOS</span></a>
+                </span>
+            </span>
+
+          <br>
+            <span class="post-meta-item" title="本文字数">
+              <span class="post-meta-item-icon">
+                <i class="far fa-file-word"></i>
+              </span>
+                <span class="post-meta-item-text">本文字数：</span>
+              <span>29k</span>
+            </span>
+            <span class="post-meta-item" title="阅读时长">
+              <span class="post-meta-item-icon">
+                <i class="far fa-clock"></i>
+              </span>
+                <span class="post-meta-item-text">阅读时长 &asymp;</span>
+              <span>27 分钟</span>
+            </span>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+        <p><img src="/blog/posts/iOS-Jailbreak-Tweaks-Guide/topic.jpg"></p>
+<p>iOS 越狱插件的来源、操作与常用插件整理。</p>
+<span id="more"></span>
+
+<h1 id="Repo"><a href="#Repo" class="headerlink" title="Repo"></a>Repo</h1><p>兼容无根越狱的源如下。</p>
+<h2 id="Karen源"><a href="#Karen源" class="headerlink" title="Karen源"></a>Karen源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://cydia.akemi.ai/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>AppSync Unified</td>
+<td>随意安装IPA</td>
+</tr>
+<tr>
+<td>PreferenceOrganizer 2</td>
+<td>对设置进行归类整理</td>
+</tr>
+</tbody></table>
+<h2 id="Acreson源"><a href="#Acreson源" class="headerlink" title="Acreson源"></a>Acreson源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://repo.acreson.cn/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ElleKit</td>
+<td>基板</td>
+</tr>
+<tr>
+<td>PreferenceLoader</td>
+<td>显示插件设置</td>
+</tr>
+</tbody></table>
+<h2 id="Netskao源"><a href="#Netskao源" class="headerlink" title="Netskao源"></a>Netskao源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">https://repo.initnil.com/</span><br><span class="line">https://jailrepo.initnil.com/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PullOver Pro</td>
+<td>侧边分屏</td>
+</tr>
+<tr>
+<td>CCPower</td>
+<td>控制中心</td>
+</tr>
+<tr>
+<td>QQ净化</td>
+<td></td>
+</tr>
+<tr>
+<td>微信净化</td>
+<td></td>
+</tr>
+<tr>
+<td>DumpDecrypter</td>
+<td>砸壳</td>
+</tr>
+<tr>
+<td>ShowTouch</td>
+<td>显示触摸轨迹</td>
+</tr>
+<tr>
+<td>QQNotiAvatar</td>
+<td>QQ通知显示联系人头像</td>
+</tr>
+<tr>
+<td>WechatNotiAvatar</td>
+<td>微信通知显示联系人头像</td>
+</tr>
+<tr>
+<td>CCBadgeClear</td>
+<td>控制中心一键清除角标</td>
+</tr>
+<tr>
+<td>CCLiftToWake</td>
+<td>控制中心添加抬起唤醒按钮</td>
+</tr>
+<tr>
+<td>SmallBanners</td>
+<td>迷你横幅</td>
+</tr>
+</tbody></table>
+<h2 id="电话助手源"><a href="#电话助手源" class="headerlink" title="电话助手源"></a>电话助手源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">http://apt.htv123.com/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>xybp888</td>
+<td>电话助手</td>
+</tr>
+<tr>
+<td>魔术师</td>
+<td>一键锁屏</td>
+</tr>
+<tr>
+<td>灵动通知</td>
+<td>使用灵动岛展示系统通知</td>
+</tr>
+<tr>
+<td>No Apple MobileRepair</td>
+<td>禁止设置页面显示维修记录·</td>
+</tr>
+<tr>
+<td>禁用底部切换 App 手势</td>
+<td>禁用底部切换 App 手势</td>
+</tr>
+</tbody></table>
+<h2 id="opa334源"><a href="#opa334源" class="headerlink" title="opa334源"></a>opa334源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://opa334.github.io/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Choicy</td>
+<td>管理插件注入</td>
+</tr>
+<tr>
+<td>Safari Plus</td>
+<td>Safari增强</td>
+</tr>
+</tbody></table>
+<h2 id="Chariz源"><a href="#Chariz源" class="headerlink" title="Chariz源"></a>Chariz源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://repo.chariz.com/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>LastLook</td>
+<td>多功能息屏显示</td>
+</tr>
+<tr>
+<td>Cylinder Reborn</td>
+<td>给桌面翻页加上特效</td>
+</tr>
+<tr>
+<td>Atria</td>
+<td>自定义主屏幕图标布局</td>
+</tr>
+<tr>
+<td>betterAlarm</td>
+<td>锁屏计时器和闹钟显示插件</td>
+</tr>
+<tr>
+<td>AlbumManager</td>
+<td>照片相簿加锁</td>
+</tr>
+<tr>
+<td>Bolders Reborn</td>
+<td>自定义文件夹</td>
+</tr>
+<tr>
+<td>SearchDots</td>
+<td>模仿iOS 16系统桌面搜索按钮</td>
+</tr>
+<tr>
+<td>SwipeExtenderX</td>
+<td>原生键盘增强</td>
+</tr>
+<tr>
+<td>Akara</td>
+<td>控制中心自定义</td>
+</tr>
+<tr>
+<td>Glance</td>
+<td>熄屏显示</td>
+</tr>
+<tr>
+<td>Oneko</td>
+<td>添加动态小猫</td>
+</tr>
+<tr>
+<td>IAmLazy</td>
+<td>插件备份</td>
+</tr>
+<tr>
+<td>Zetsu</td>
+<td>系统分屏</td>
+</tr>
+<tr>
+<td>Mitsuha</td>
+<td>音频可视化</td>
+</tr>
+<tr>
+<td>QuickActions</td>
+<td>自定义锁屏快捷</td>
+</tr>
+<tr>
+<td>TweakReviewsDB</td>
+<td>插件评分评论</td>
+</tr>
+<tr>
+<td>PopOutButtons</td>
+<td>按下按键弹出按钮指示器</td>
+</tr>
+<tr>
+<td>NewTerm 2</td>
+<td>终端工具</td>
+</tr>
+<tr>
+<td>Atria</td>
+<td>自定义桌面布局</td>
+</tr>
+<tr>
+<td>Orion</td>
+<td>系统调节插件</td>
+</tr>
+<tr>
+<td>QuitAll</td>
+<td>一键清理后台</td>
+</tr>
+<tr>
+<td>EmoZoom</td>
+<td>调整表情符号大小</td>
+</tr>
+<tr>
+<td>Cask 3</td>
+<td>菜单翻动炫酷动画</td>
+</tr>
+<tr>
+<td>Reboot Helper</td>
+<td>定时执行注销、重启等操作</td>
+</tr>
+</tbody></table>
+<h2 id="PoomSmart源"><a href="#PoomSmart源" class="headerlink" title="PoomSmart源"></a>PoomSmart源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://poomsmart.github.io/repo/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>RecordPause</td>
+<td>录像暂停</td>
+</tr>
+<tr>
+<td>TapVideoConfig</td>
+<td>视频录制弹窗选择分辨率</td>
+</tr>
+<tr>
+<td>CC On&amp;Off</td>
+<td>在控制中心真正关闭WiFi&#x2F;蓝牙</td>
+</tr>
+<tr>
+<td>BlurryBadges</td>
+<td>角标美化</td>
+</tr>
+<tr>
+<td>AppColorClose</td>
+<td>删除按钮自适应App图标颜色</td>
+</tr>
+<tr>
+<td>Battery Health Enabler</td>
+<td>开启电池健康</td>
+</tr>
+<tr>
+<td>Live Text Enabler</td>
+<td>在不支持的设备上开启实况文本功能</td>
+</tr>
+<tr>
+<td>EmojiPort</td>
+<td>更新系统的Emoji</td>
+</tr>
+<tr>
+<td>DismissProgress</td>
+<td>在插件安装界面增加关闭按钮</td>
+</tr>
+<tr>
+<td>CAHighFPS</td>
+<td>让应用使用最高刷新率</td>
+</tr>
+</tbody></table>
+<h2 id="SparkDev源"><a href="#SparkDev源" class="headerlink" title="SparkDev源"></a>SparkDev源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">https://sparkdev.me/</span><br><span class="line">http://beta.sparkservers.co.uk/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>SnowBoard</td>
+<td>主题插件</td>
+</tr>
+<tr>
+<td>CCMusicArtwork</td>
+<td>控制中心音乐模块显示正在播放音乐封面</td>
+</tr>
+<tr>
+<td>AutoUnlockX</td>
+<td>自动解锁</td>
+</tr>
+</tbody></table>
+<h2 id="Sileo官方源"><a href="#Sileo官方源" class="headerlink" title="Sileo官方源"></a>Sileo官方源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://repo.anamy.gay/</span><br></pre></td></tr></table></figure>
+
+<h2 id="TIGI-Software源"><a href="#TIGI-Software源" class="headerlink" title="TIGI Software源"></a>TIGI Software源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://tigisoftware.com/cydia/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Filza</td>
+<td>文件管理器</td>
+</tr>
+<tr>
+<td>Apps Manager</td>
+<td>App管理器</td>
+</tr>
+</tbody></table>
+<h2 id="P2KDev源"><a href="#P2KDev源" class="headerlink" title="P2KDev源"></a>P2KDev源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">https://p2kdev.github.io/repo/</span><br><span class="line">https://repo.packix.com/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>SimpleBattery</td>
+<td>状态栏电池增加百分比显示</td>
+</tr>
+<tr>
+<td>SugarCane</td>
+<td>控制中心亮度和音量添加百分比显示</td>
+</tr>
+<tr>
+<td>ReachMore</td>
+<td>便捷访问手势</td>
+</tr>
+<tr>
+<td>3DBadgeClear</td>
+<td>快速清除通知角标</td>
+</tr>
+<tr>
+<td>DeleteForeverXS</td>
+<td>永久删除照片</td>
+</tr>
+<tr>
+<td>EZSwipe</td>
+<td>主屏幕向下滑动手势插件</td>
+</tr>
+<tr>
+<td>TinyWidget14</td>
+<td>锁屏音乐播放器</td>
+</tr>
+<tr>
+<td>ScreenshotActions</td>
+<td>给截图添加类似于iOS 16系统的拷贝并删除选项</td>
+</tr>
+<tr>
+<td>LetMeKnow</td>
+<td>电话接听振动</td>
+</tr>
+<tr>
+<td>NewTab</td>
+<td>给Safari底部添加新建页面+号按钮</td>
+</tr>
+<tr>
+<td>ReachMore</td>
+<td>便捷访问手势</td>
+</tr>
+<tr>
+<td>QuitAll</td>
+<td>一键清理后台</td>
+</tr>
+<tr>
+<td>Sakal</td>
+<td>锁屏添加天气等信息</td>
+</tr>
+<tr>
+<td>LetMeDecline</td>
+<td>锁屏来电增加拒接按钮</td>
+</tr>
+<tr>
+<td>VideosUnmute</td>
+<td>照片中播放视频时取消静音</td>
+</tr>
+<tr>
+<td>CCBorder</td>
+<td>控制中心模块自定义</td>
+</tr>
+<tr>
+<td>BetterRotate</td>
+<td>在屏幕锁定旋转的情况下允许视频横向旋转</td>
+</tr>
+<tr>
+<td>AV Orientation Lock</td>
+<td>视频播放器中添加方向锁定按钮</td>
+</tr>
+<tr>
+<td>Genesis 2</td>
+<td>美化插件</td>
+</tr>
+<tr>
+<td>Uranium</td>
+<td>界面元素自定义</td>
+</tr>
+<tr>
+<td>PowerModule</td>
+<td>增强iOS11&#x2F;12控制中心</td>
+</tr>
+<tr>
+<td>Modulus</td>
+<td>为控制中心添加模块</td>
+</tr>
+<tr>
+<td>CCUptime</td>
+<td>控制中心查看设备运行时间</td>
+</tr>
+<tr>
+<td>SemiRestore11</td>
+<td>平刷插件，支持IOS11.3~11.4B3</td>
+</tr>
+<tr>
+<td>Aperturize</td>
+<td>双摄设备实现人像模式景深控制</td>
+</tr>
+<tr>
+<td>MyScrollingBars</td>
+<td>自定义滚动条</td>
+</tr>
+</tbody></table>
+<h2 id="Havoc源"><a href="#Havoc源" class="headerlink" title="Havoc源"></a>Havoc源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://havoc.app/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Snapper 2</td>
+<td>区域截图插件</td>
+</tr>
+<tr>
+<td>CCCounters</td>
+<td>控制中心显示倒计时</td>
+</tr>
+<tr>
+<td>Macaron</td>
+<td>给Dock栏添加图片</td>
+</tr>
+<tr>
+<td>UnderDock</td>
+<td>键盘底部添加快捷按钮</td>
+</tr>
+<tr>
+<td>Lynx 2</td>
+<td>超强山猫，终极定制</td>
+</tr>
+<tr>
+<td>Picarize</td>
+<td>一键抠图</td>
+</tr>
+<tr>
+<td>Stella</td>
+<td>模拟雪花飘落</td>
+</tr>
+<tr>
+<td>Anouk</td>
+<td>给隐藏照片加锁</td>
+</tr>
+<tr>
+<td>FloatingDockXVI</td>
+<td>自定义Dock栏</td>
+</tr>
+<tr>
+<td>Translomatic</td>
+<td>快捷翻译</td>
+</tr>
+<tr>
+<td>CopyLog</td>
+<td>剪贴板插件</td>
+</tr>
+<tr>
+<td>Ampere</td>
+<td>给全面屏设备电池加上百分比</td>
+</tr>
+<tr>
+<td>Hammer It</td>
+<td>分词大爆炸</td>
+</tr>
+<tr>
+<td>Snapper 3</td>
+<td>区域截图</td>
+</tr>
+<tr>
+<td>CCDNDTimer</td>
+<td>控制中心勿扰模式增强</td>
+</tr>
+<tr>
+<td>MenuSupport</td>
+<td>将选择菜单图标按钮显示</td>
+</tr>
+<tr>
+<td>DLEasy</td>
+<td>国外社交App视频下载神器</td>
+</tr>
+<tr>
+<td>Alpine</td>
+<td>让iPhone使用tvOS精美弹窗</td>
+</tr>
+<tr>
+<td>ENA</td>
+<td>从照片中提取对象</td>
+</tr>
+<tr>
+<td>Cardculator</td>
+<td>卡片样式的计算器插件</td>
+</tr>
+<tr>
+<td>InstaLauncher 2</td>
+<td>应用快速启动</td>
+</tr>
+<tr>
+<td>Uptime</td>
+<td>控制中心显示开机后运行时间</td>
+</tr>
+<tr>
+<td>DNDMyRecording</td>
+<td>录屏勿扰</td>
+</tr>
+<tr>
+<td>SquidGesture</td>
+<td>全局手势</td>
+</tr>
+<tr>
+<td>Dynamic Stage</td>
+<td>分屏</td>
+</tr>
+<tr>
+<td>Souvenir</td>
+<td>锁屏自定义</td>
+</tr>
+<tr>
+<td>OneSettings</td>
+<td>设置App自定义</td>
+</tr>
+<tr>
+<td>Minotaur</td>
+<td>状态栏中查看通知</td>
+</tr>
+<tr>
+<td>cr4shed</td>
+<td>崩溃报告记录</td>
+</tr>
+<tr>
+<td>Flow</td>
+<td>锁屏音乐美化</td>
+</tr>
+<tr>
+<td>Zenith</td>
+<td>App堆栈式插件</td>
+</tr>
+<tr>
+<td>SmallSiri</td>
+<td>缩小Siri</td>
+</tr>
+<tr>
+<td>Centaur</td>
+<td>重新设计通知中心</td>
+</tr>
+<tr>
+<td>PowerModule</td>
+<td>控制中心模块插件</td>
+</tr>
+<tr>
+<td>Speedster</td>
+<td>自定义动画速度</td>
+</tr>
+<tr>
+<td>ShowMyTouches</td>
+<td>触摸轨迹</td>
+</tr>
+<tr>
+<td>Touch-Viz</td>
+<td>触摸显示</td>
+</tr>
+<tr>
+<td>Verxina</td>
+<td>Dock栏扩展</td>
+</tr>
+<tr>
+<td>CopyVault</td>
+<td>剪贴板</td>
+</tr>
+<tr>
+<td>CloseAll</td>
+<td>一键清除后台</td>
+</tr>
+<tr>
+<td>QuitAll</td>
+<td>一键清除后台</td>
+</tr>
+<tr>
+<td>Mochi15</td>
+<td>锁屏音乐</td>
+</tr>
+<tr>
+<td>Lock Master</td>
+<td>自定义系统锁定动画和声音</td>
+</tr>
+<tr>
+<td>CircleApps15</td>
+<td>添加App快捷启动</td>
+</tr>
+<tr>
+<td>Prysm</td>
+<td>全新的控制中心</td>
+</tr>
+<tr>
+<td>Quart</td>
+<td>通知和媒体播放器</td>
+</tr>
+<tr>
+<td>Watermelon</td>
+<td>WatchOS风格的精美锁屏小部件</td>
+</tr>
+<tr>
+<td>Emerald</td>
+<td>状态栏显示药丸风格</td>
+</tr>
+<tr>
+<td>Siliqua 2</td>
+<td>AirPod手势控制</td>
+</tr>
+<tr>
+<td>Siliqua Pro</td>
+<td>AirPod手势控制</td>
+</tr>
+<tr>
+<td>Noctis12</td>
+<td>适合iOS 12系统的深色模式</td>
+</tr>
+<tr>
+<td>Noctis Neo</td>
+<td>外观模式伴侣</td>
+</tr>
+<tr>
+<td>SmartRotate</td>
+<td>智能方向锁</td>
+</tr>
+<tr>
+<td>Maple</td>
+<td>充电动画</td>
+</tr>
+<tr>
+<td>NoctisXI</td>
+<td>适合iOS 11系统的全局深色模式</td>
+</tr>
+<tr>
+<td>AirpodsCompanion</td>
+<td>音量滑块增加AirPods控件</td>
+</tr>
+<tr>
+<td>Tinge</td>
+<td>角标个性化颜色</td>
+</tr>
+<tr>
+<td>BadgeSync</td>
+<td>删除锁屏通知同步删除对应App角标</td>
+</tr>
+<tr>
+<td>Remove Widget Background</td>
+<td>透明小组件</td>
+</tr>
+<tr>
+<td>Icon Restore</td>
+<td>备份或恢复主屏幕图标布局</td>
+</tr>
+<tr>
+<td>Single Mute</td>
+<td>当开启静音时时间旁边显示静音小图标</td>
+</tr>
+<tr>
+<td>Single VPN</td>
+<td>开启VPN时状态栏WiFi或数据信号以指定颜色显示</td>
+</tr>
+<tr>
+<td>Immortalizer</td>
+<td>让应用无限制地在前台运行</td>
+</tr>
+<tr>
+<td>KeepItSimple</td>
+<td>快速清除锁屏通知</td>
+</tr>
+<tr>
+<td>SilentScreenshot</td>
+<td>关闭截图咔嚓声，去除截图预览，自定义截图闪屏颜色</td>
+</tr>
+<tr>
+<td>HomeGesture</td>
+<td>老机型实现iPhone X手势界面操作</td>
+</tr>
+<tr>
+<td>Sanjeh</td>
+<td>花式电池弹出窗口</td>
+</tr>
+<tr>
+<td>SquidExtender</td>
+<td>键盘扩展</td>
+</tr>
+<tr>
+<td>CalculatorHistory</td>
+<td>计算器显示计算历史记录</td>
+</tr>
+<tr>
+<td>CalculatorConverter</td>
+<td>计算器添加转换功能</td>
+</tr>
+<tr>
+<td>KonbanXV</td>
+<td>替换负一屏</td>
+</tr>
+<tr>
+<td>Oh My Insets</td>
+<td>控制中心五列</td>
+</tr>
+<tr>
+<td>Picarize</td>
+<td>为设备添加人像模式</td>
+</tr>
+<tr>
+<td>Aperturize</td>
+<td>为人像照片编辑时添加调整景深控制功能</td>
+</tr>
+<tr>
+<td>LSLyrics</td>
+<td>锁屏卡拉OK</td>
+</tr>
+<tr>
+<td>Rune</td>
+<td>屏幕底部呼出快捷面板</td>
+</tr>
+<tr>
+<td>Zeppelin Reborn</td>
+<td>自定义运营商</td>
+</tr>
+<tr>
+<td>Sevenfold</td>
+<td>自签IPA</td>
+</tr>
+</tbody></table>
+<h2 id="Limneos源"><a href="#Limneos源" class="headerlink" title="Limneos源"></a>Limneos源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://limneos.net/repo/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>AudioRecorder XS</td>
+<td>通话录音插件</td>
+</tr>
+<tr>
+<td>DynamicPeninsula</td>
+<td>灵动半岛插件</td>
+</tr>
+<tr>
+<td>AquaBoard XS</td>
+<td>添加水波纹特效</td>
+</tr>
+<tr>
+<td>AnsweringMachine XS</td>
+<td>来电自动应答</td>
+</tr>
+<tr>
+<td>VoiceChanger XS</td>
+<td>改变通话声音</td>
+</tr>
+<tr>
+<td>Glow</td>
+<td>让屏幕发光</td>
+</tr>
+<tr>
+<td>BioProtect XS</td>
+<td>程序保护插件</td>
+</tr>
+<tr>
+<td>LiveCallTranslator</td>
+<td>通话翻译</td>
+</tr>
+<tr>
+<td>AudioRecorder 2</td>
+<td>通话录音插件</td>
+</tr>
+<tr>
+<td>DynamicPeninsula</td>
+<td>灵动半岛</td>
+</tr>
+<tr>
+<td>CallBar XS</td>
+<td>窗口模式来电通话</td>
+</tr>
+</tbody></table>
+<h2 id="alias20源"><a href="#alias20源" class="headerlink" title="alias20源"></a>alias20源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://alias20.gitlab.io/apt/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>AudioRecorder XS</td>
+<td>通话录音插件</td>
+</tr>
+<tr>
+<td>AdaptiveAirPodView</td>
+<td>模仿iOS 17系统AirPods系列设备弹窗自适应深色模式</td>
+</tr>
+<tr>
+<td>bfdecryptor</td>
+<td>砸壳插件</td>
+</tr>
+<tr>
+<td>CalcLog</td>
+<td>计算器显示历史记录</td>
+</tr>
+<tr>
+<td>Speedy</td>
+<td>自定义动画速度</td>
+</tr>
+<tr>
+<td>A-Shields</td>
+<td>程序锁</td>
+</tr>
+<tr>
+<td>Axon</td>
+<td>锁屏通知归纳</td>
+</tr>
+<tr>
+<td>Power4Options</td>
+<td>电源增强插件</td>
+</tr>
+<tr>
+<td>FakeSignalBar</td>
+<td>自定义运营商</td>
+</tr>
+<tr>
+<td>BlurryAlerts</td>
+<td>使用tvOS风格的弹窗</td>
+</tr>
+<tr>
+<td>CoolCC Reborn</td>
+<td>控制中心移除模块背景和添加边框</td>
+</tr>
+</tbody></table>
+<h2 id="level3tjg源"><a href="#level3tjg源" class="headerlink" title="level3tjg源"></a>level3tjg源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">https://level3tjg.xyz/repo/</span><br><span class="line">https://level3tjg.me/repo/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Installed</td>
+<td>让Cydia源显示已安装和总插件数量</td>
+</tr>
+<tr>
+<td>BetterCCBrightness</td>
+<td>控制中心亮度添加更多扩展</td>
+</tr>
+</tbody></table>
+<h2 id="iCraze源"><a href="#iCraze源" class="headerlink" title="iCraze源"></a>iCraze源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://repo.icrazeios.com/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>DarkPods</td>
+<td>模仿iOS 17系统AirPods系列设备弹窗自适应深色模式</td>
+</tr>
+<tr>
+<td>NotiCopy15</td>
+<td>复制通知</td>
+</tr>
+<tr>
+<td>HideQuickActions</td>
+<td>去除锁屏快捷</td>
+</tr>
+</tbody></table>
+<h2 id="Creature源"><a href="#Creature源" class="headerlink" title="Creature源"></a>Creature源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://creaturecoding.com/repo/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>TweakSettings</td>
+<td>独立的插件设置</td>
+</tr>
+<tr>
+<td>Shuffle</td>
+<td>设置归类</td>
+</tr>
+<tr>
+<td>Tranquil</td>
+<td>背景音</td>
+</tr>
+<tr>
+<td>Shuffle</td>
+<td>设置页面归类</td>
+</tr>
+</tbody></table>
+<h2 id="AnthoPak源"><a href="#AnthoPak源" class="headerlink" title="AnthoPak源"></a>AnthoPak源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://repo.anthopak.dev/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>AddToFolder</td>
+<td>桌面App快速移动到指定文件夹</td>
+</tr>
+<tr>
+<td>VideoSwipes</td>
+<td>给默认视频播放器添加手势</td>
+</tr>
+<tr>
+<td>PanCake</td>
+<td>快速返回上一页</td>
+</tr>
+<tr>
+<td>QuickPrefs</td>
+<td>设置快速跳转</td>
+</tr>
+</tbody></table>
+<h2 id="Dcsyhi源"><a href="#Dcsyhi源" class="headerlink" title="Dcsyhi源"></a>Dcsyhi源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://dcsyhi1998.github.io/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Zetsu</td>
+<td>分屏插件</td>
+</tr>
+<tr>
+<td>KBApp</td>
+<td>在键盘底部添加快捷按钮或者App</td>
+</tr>
+<tr>
+<td>ADKeyboard</td>
+<td>键盘添加颜色</td>
+</tr>
+</tbody></table>
+<h2 id="Sopppra源"><a href="#Sopppra源" class="headerlink" title="Sopppra源"></a>Sopppra源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://sopppra.mooo.com/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>SettingsRevamp</td>
+<td>设置自定义插件</td>
+</tr>
+<tr>
+<td>Cache Magic Rootless</td>
+<td>控制中心清除系统缓存</td>
+</tr>
+<tr>
+<td>Cpu Magic Rootless</td>
+<td>控制中心显示CPU实时信息</td>
+</tr>
+<tr>
+<td>Memory Magic Rootless</td>
+<td>控制中心显示RAM实时信息</td>
+</tr>
+<tr>
+<td>Network Magic Rootless</td>
+<td>控制中心显示网络信息</td>
+</tr>
+<tr>
+<td>StatusTime</td>
+<td>自定义状态栏日期和时间</td>
+</tr>
+<tr>
+<td>TweakHub</td>
+<td>快速呼出插件设置</td>
+</tr>
+<tr>
+<td>KillApps</td>
+<td>多功能一键清理后台</td>
+</tr>
+</tbody></table>
+<h2 id="Nebbs源"><a href="#Nebbs源" class="headerlink" title="Nebbs源"></a>Nebbs源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://repo.itznebbs.com/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Edge 2</td>
+<td>给屏幕边缘添加渐变色彩</td>
+</tr>
+</tbody></table>
+<h2 id="Lizynz源"><a href="#Lizynz源" class="headerlink" title="Lizynz源"></a>Lizynz源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://lizynz.github.io/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>IconOrder</td>
+<td>自定义文件夹</td>
+</tr>
+<tr>
+<td>FolderX</td>
+<td>自定义文件夹插件</td>
+</tr>
+</tbody></table>
+<h2 id="SkyPian源"><a href="#SkyPian源" class="headerlink" title="SkyPian源"></a>SkyPian源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://skypain.github.io/repo/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CCLocation</td>
+<td>控制中心添加定位开关</td>
+</tr>
+<tr>
+<td>CCRespring</td>
+<td>控制中心一键注销</td>
+</tr>
+<tr>
+<td>CCSettrings</td>
+<td>控制中心添加设置开关</td>
+</tr>
+<tr>
+<td>MiniLsp</td>
+<td>锁屏迷你播放器</td>
+</tr>
+<tr>
+<td>Kayoko</td>
+<td>剪贴板记录和管理插件</td>
+</tr>
+<tr>
+<td>CCScreenShot</td>
+<td>控制中心截图</td>
+</tr>
+<tr>
+<td>CCAutoBrightness</td>
+<td>控制中心亮度自动调节</td>
+</tr>
+</tbody></table>
+<h2 id="Akusio源"><a href="#Akusio源" class="headerlink" title="Akusio源"></a>Akusio源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://akusio.github.io/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>BackgrounderAction15 for CCSupport</td>
+<td>应用程序最小化后保持后台运行</td>
+</tr>
+<tr>
+<td>MilkyWay4</td>
+<td>分屏插件</td>
+</tr>
+<tr>
+<td>KernBypass</td>
+<td>从内核层面屏蔽越狱</td>
+</tr>
+</tbody></table>
+<h2 id="NoisyFlake源"><a href="#NoisyFlake源" class="headerlink" title="NoisyFlake源"></a>NoisyFlake源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">https://apt.noisyflake.com/</span><br><span class="line">https://github.com/NoisyFlake</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Velvet 2</td>
+<td>自定义通知</td>
+</tr>
+<tr>
+<td>AlbumManager</td>
+<td>整理好保护照片</td>
+</tr>
+<tr>
+<td>betterAlarm</td>
+<td>漂亮的计时器和闹钟</td>
+</tr>
+<tr>
+<td>Goodges 2</td>
+<td>应用通知数显示在应用名称上</td>
+</tr>
+</tbody></table>
+<h2 id="b4db1r3源"><a href="#b4db1r3源" class="headerlink" title="b4db1r3源"></a>b4db1r3源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://b4db1r3.github.io/d3vr3p0/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>OCD</td>
+<td>角标和名称自适应图标颜色</td>
+</tr>
+<tr>
+<td>tappy</td>
+<td>单击或双击状态栏时间显示自定义日期</td>
+</tr>
+<tr>
+<td>Tako</td>
+<td>锁屏通知聚合</td>
+</tr>
+<tr>
+<td>CozyBadges</td>
+<td>角标个性化颜色</td>
+</tr>
+<tr>
+<td>ReProvision Reborn Again</td>
+<td>自签IPA</td>
+</tr>
+</tbody></table>
+<h2 id="Maxiwee源"><a href="#Maxiwee源" class="headerlink" title="Maxiwee源"></a>Maxiwee源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://maxiwee.de/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>noquickies</td>
+<td>去除锁屏手电筒和相机快速按钮</td>
+</tr>
+<tr>
+<td>NoDock</td>
+<td>Dock栏透明背景</td>
+</tr>
+<tr>
+<td>nobar</td>
+<td>去除小横条</td>
+</tr>
+<tr>
+<td>FiveIcon Dock</td>
+<td>Dock栏五个图标</td>
+</tr>
+</tbody></table>
+<h2 id="JunesiPhone源"><a href="#JunesiPhone源" class="headerlink" title="JunesiPhone源"></a>JunesiPhone源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://junesiphone.com/supersecret/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>HideDockBG</td>
+<td>Dock栏增强</td>
+</tr>
+<tr>
+<td>LockPlus Pro</td>
+<td>锁屏增强</td>
+</tr>
+<tr>
+<td>Xeninfo</td>
+<td></td>
+</tr>
+</tbody></table>
+<h2 id="RossDarker源"><a href="#RossDarker源" class="headerlink" title="RossDarker源"></a>RossDarker源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://rossdarker.github.io/repo/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Night Shift Module</td>
+<td>控制中心增加夜览按钮</td>
+</tr>
+</tbody></table>
+<h2 id="Ginsu源"><a href="#Ginsu源" class="headerlink" title="Ginsu源"></a>Ginsu源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">https://ginsu.dev/repo/</span><br><span class="line">https://repo.ginsu.dev/</span><br><span class="line">https://ginsudev.github.io/repo/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Dodo</td>
+<td>锁屏插件</td>
+</tr>
+<tr>
+<td>DualClock 2</td>
+<td>为锁屏显示双时钟</td>
+</tr>
+<tr>
+<td>Analog</td>
+<td>锁屏添加一个模拟时钟</td>
+</tr>
+<tr>
+<td>DrainCheck</td>
+<td>记录DND&#x2F;LPM时间内的电量消耗情况</td>
+</tr>
+</tbody></table>
+<h2 id="Fouad-Raheb源"><a href="#Fouad-Raheb源" class="headerlink" title="Fouad Raheb源"></a>Fouad Raheb源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://apt.fouadraheb.com/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>AppData</td>
+<td>快速查看和管理应用程序详细数据</td>
+</tr>
+</tbody></table>
+<h2 id="uz-ra源"><a href="#uz-ra源" class="headerlink" title="uz-ra源"></a>uz-ra源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://uz-ra.github.io/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>medousa</td>
+<td>在iPhone上启用iPad多任务功能</td>
+</tr>
+</tbody></table>
+<h2 id="ZX02源"><a href="#ZX02源" class="headerlink" title="ZX02源"></a>ZX02源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">https://zerui18.github.io/zx02/</span><br><span class="line">https://zx02.yourepo.com/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Frame</td>
+<td>视频壁纸</td>
+</tr>
+<tr>
+<td>CCDND</td>
+<td>控制中心勿扰模式</td>
+</tr>
+<tr>
+<td>CCDNDTimer</td>
+<td>控制中心勿扰模式增强</td>
+</tr>
+<tr>
+<td>ByeLowPowerAlert</td>
+<td>去除低于20%电量警告弹窗</td>
+</tr>
+</tbody></table>
+<h2 id="ETHN源"><a href="#ETHN源" class="headerlink" title="ETHN源"></a>ETHN源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://nahtedetihw.github.io/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ReachPlayer</td>
+<td>便捷访问区域显示音乐播放器</td>
+</tr>
+<tr>
+<td>LoopVideos</td>
+<td>照片视频循环播放</td>
+</tr>
+</tbody></table>
+<h2 id="MERONA源"><a href="#MERONA源" class="headerlink" title="MERONA源"></a>MERONA源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://repo.co.kr/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A-Font</td>
+<td>字体管理插件</td>
+</tr>
+<tr>
+<td>A-Shields</td>
+<td>程序锁</td>
+</tr>
+</tbody></table>
+<h2 id="iChitaso源"><a href="#iChitaso源" class="headerlink" title="iChitaso源"></a>iChitaso源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://cydia.ichitaso.com/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>NoUpdateMark</td>
+<td>去除设置更新红点</td>
+</tr>
+<tr>
+<td>HideKBSettings</td>
+<td>隐藏键盘设置</td>
+</tr>
+<tr>
+<td>PrimalFolder 2</td>
+<td>将文件夹第一个图标作为文件夹封面</td>
+</tr>
+<tr>
+<td>HideSerialNumber</td>
+<td>自定义关于本机页面选项</td>
+</tr>
+<tr>
+<td>RingerToggle</td>
+<td>控制中心添加静音按钮</td>
+</tr>
+<tr>
+<td>LocationService</td>
+<td>控制中心定位开关</td>
+</tr>
+<tr>
+<td>AutoBrightnessToggle</td>
+<td>控制中心自动亮度调节开关</td>
+</tr>
+<tr>
+<td>Apple File Conduit “2”</td>
+<td>允许电脑第三方助手直接访问设备越狱系统文件</td>
+</tr>
+<tr>
+<td>KillBackground</td>
+<td>一键清理后台</td>
+</tr>
+<tr>
+<td>OTADisabler</td>
+<td>屏蔽系统更新</td>
+</tr>
+<tr>
+<td>SettingsRevamp</td>
+<td>设置自定义</td>
+</tr>
+<tr>
+<td>NoUpdateMark</td>
+<td>去除设置更新红点</td>
+</tr>
+</tbody></table>
+<h2 id="BigBoss源"><a href="#BigBoss源" class="headerlink" title="BigBoss源"></a>BigBoss源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://apt.thebigboss.org/repofiles/cydia/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>App Library Disabler</td>
+<td>去除App资源库</td>
+</tr>
+<tr>
+<td>CCVibration</td>
+<td>控制中心添加振动模块</td>
+</tr>
+<tr>
+<td>WiFiQR</td>
+<td>将WiFi网络生成二维码</td>
+</tr>
+<tr>
+<td>HotspotQR</td>
+<td>将个人热点网络生成二维码</td>
+</tr>
+<tr>
+<td>CustomLPM</td>
+<td>自动开启低电量模式</td>
+</tr>
+<tr>
+<td>AppCountSwitcher</td>
+<td>应用切换界面显示已打开卡片的数量</td>
+</tr>
+<tr>
+<td>WhiteCCBorders</td>
+<td>自定义控制中心的边框和圆角</td>
+</tr>
+<tr>
+<td>ByeHomeBottomBarX</td>
+<td>自定义小横条</td>
+</tr>
+</tbody></table>
+<h2 id="wrp1002源"><a href="#wrp1002源" class="headerlink" title="wrp1002源"></a>wrp1002源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://cosmiccode.cc/repo/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>NoSettingsBadge</td>
+<td>去除设置红点</td>
+</tr>
+</tbody></table>
+<h2 id="刀刀源"><a href="#刀刀源" class="headerlink" title="刀刀源"></a>刀刀源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://xiangfeidexiaohuo.github.io/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CCLess++</td>
+<td>控制中心模块大集合</td>
+</tr>
+<tr>
+<td>GoodWiFi</td>
+<td>查看更多WiFi信息</td>
+</tr>
+</tbody></table>
+<h2 id="老牌猫源"><a href="#老牌猫源" class="headerlink" title="老牌猫源"></a>老牌猫源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://apt.25mao.com/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>密友助手</td>
+<td></td>
+</tr>
+<tr>
+<td>斗图助手</td>
+<td></td>
+</tr>
+<tr>
+<td>左滑返回</td>
+<td>向左滑动就可以快速返回上一页</td>
+</tr>
+</tbody></table>
+<h2 id="赵楠源"><a href="#赵楠源" class="headerlink" title="赵楠源"></a>赵楠源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">https://invalidunit.github.io/repo/</span><br><span class="line">https://invalidunit.github.io/netskao-archive/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Give me deb</td>
+<td>自动保存deb安装包</td>
+</tr>
+</tbody></table>
+<h2 id="iKarwan源"><a href="#iKarwan源" class="headerlink" title="iKarwan源"></a>iKarwan源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://repo.ikghd.me/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PMP</td>
+<td>照片保护插件</td>
+</tr>
+</tbody></table>
+<h2 id="CydiaGeek源"><a href="#CydiaGeek源" class="headerlink" title="CydiaGeek源"></a>CydiaGeek源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://cydiageek.yourepo.com/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>DoubleTapToLock</td>
+<td>双击锁屏</td>
+</tr>
+</tbody></table>
+<h2 id="i0s-tweak3r源"><a href="#i0s-tweak3r源" class="headerlink" title="i0s_tweak3r源"></a>i0s_tweak3r源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://www.yourepo.com/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ByeByeAppLibrary</td>
+<td>禁用App资源库</td>
+</tr>
+<tr>
+<td>LSTimeSeconds</td>
+<td>锁屏显示秒数</td>
+</tr>
+<tr>
+<td>LockMoji15+</td>
+<td>使用表情符号代替锁头</td>
+</tr>
+<tr>
+<td>NoDockGround</td>
+<td>Dock栏背景透明</td>
+</tr>
+<tr>
+<td>Live Activities</td>
+<td>适合iOS 15的实时活动</td>
+</tr>
+<tr>
+<td>自动真后台</td>
+<td></td>
+</tr>
+</tbody></table>
+<h2 id="0xkuj源"><a href="#0xkuj源" class="headerlink" title="0xkuj源"></a>0xkuj源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://0xkuj.yourepo.com/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>3DAppVersionSpoofer</td>
+<td>自定义App版本</td>
+</tr>
+<tr>
+<td>NoCCGrabber</td>
+<td>去除锁屏右上角CC抓手</td>
+</tr>
+<tr>
+<td>NoPasteAlerts16</td>
+<td>去除iOS 16系统粘贴弹窗</td>
+</tr>
+<tr>
+<td>Store Switcher 2</td>
+<td>App Store快速切换账号</td>
+</tr>
+</tbody></table>
+<h2 id="ugly-soul源"><a href="#ugly-soul源" class="headerlink" title="ugly-soul源"></a>ugly-soul源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://ugly-soul.github.io/repo/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>split-view-pro</td>
+<td>分屏插件</td>
+</tr>
+<tr>
+<td>dynamic-notifier</td>
+<td>通知上岛</td>
+</tr>
+<tr>
+<td>native-island-notifier</td>
+<td>通知上岛</td>
+</tr>
+</tbody></table>
+<h2 id="Nixuge源"><a href="#Nixuge源" class="headerlink" title="Nixuge源"></a>Nixuge源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://cydia.nixuge.me/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>NetworkManagerReborn</td>
+<td>网络管理</td>
+</tr>
+</tbody></table>
+<h2 id="乌贼力量源"><a href="#乌贼力量源" class="headerlink" title="乌贼力量源"></a>乌贼力量源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://lclrc.github.io/repo/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>LowPowersleep</td>
+<td>锁屏自动低电量</td>
+</tr>
+<tr>
+<td>DockX</td>
+<td>在键盘底部添加快捷按钮</td>
+</tr>
+<tr>
+<td>VPNIndicator</td>
+<td>适合全面屏使用的VPN指示器</td>
+</tr>
+<tr>
+<td>StatusBarSpeed</td>
+<td>状态栏网速</td>
+</tr>
+<tr>
+<td>RecordAnywhere</td>
+<td>锁屏录屏</td>
+</tr>
+<tr>
+<td>CCCalc</td>
+<td>控制中心长按计算器模块变成真正计算器</td>
+</tr>
+<tr>
+<td>禁用面包屑</td>
+<td>禁用左上角返回</td>
+</tr>
+<tr>
+<td>NoLowPowerMode30SecAutoLock</td>
+<td>禁用开启低电量模式自动锁定30秒</td>
+</tr>
+<tr>
+<td>HidelconLabels</td>
+<td>隐藏桌面App名称</td>
+</tr>
+</tbody></table>
+<h2 id="Brend0n源"><a href="#Brend0n源" class="headerlink" title="Brend0n源"></a>Brend0n源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">http://brendonjkding.github.io/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>NoPassAfterRespring（Safe）</td>
+<td>注销后无需锁屏密码直接进入桌面</td>
+</tr>
+<tr>
+<td>FPSIndicator</td>
+<td>游戏帧数显示</td>
+</tr>
+<tr>
+<td>DesktopLyrics</td>
+<td>桌面歌词</td>
+</tr>
+<tr>
+<td>VolumeMixer</td>
+<td>为每个App单独调节音量</td>
+</tr>
+</tbody></table>
+<h2 id="p0358源"><a href="#p0358源" class="headerlink" title="p0358源"></a>p0358源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://repo.p0358.net/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PrideBars</td>
+<td>自定义状态栏WiFi和信号颜色</td>
+</tr>
+<tr>
+<td>SilentScreenshots</td>
+<td>禁用截图声音</td>
+</tr>
+</tbody></table>
+<h2 id="Skitty源"><a href="#Skitty源" class="headerlink" title="Skitty源"></a>Skitty源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://skitty.xyz/repo/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Six（LS）</td>
+<td>锁屏界面变成iOS 6样式</td>
+</tr>
+<tr>
+<td>QuietDown</td>
+<td>App单独静音</td>
+</tr>
+<tr>
+<td>Sushi</td>
+<td>歌曲变化时横幅提醒</td>
+</tr>
+<tr>
+<td>Ersatz</td>
+<td>全局范围内的替换文本</td>
+</tr>
+<tr>
+<td>MoreComplications</td>
+<td>iOS 16锁屏小组件增加行数</td>
+</tr>
+<tr>
+<td>LightsOut</td>
+<td>根据环境光传感器来切换系统深色模式</td>
+</tr>
+</tbody></table>
+<h2 id="MTAC源"><a href="#MTAC源" class="headerlink" title="MTAC源"></a>MTAC源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">https://mtac.app/repo/</span><br><span class="line">https://repo.mtac.app/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Hydra</td>
+<td>三维触控添加App快捷菜单</td>
+</tr>
+<tr>
+<td>CCPowerMenu</td>
+<td>控制中心电源增强</td>
+</tr>
+<tr>
+<td>Vitreux</td>
+<td>iOS 26液态玻璃风格</td>
+</tr>
+</tbody></table>
+<h2 id="khanhduytran0源"><a href="#khanhduytran0源" class="headerlink" title="khanhduytran0源"></a>khanhduytran0源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://khanhduytran0.github.io/repo/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>TrollPad</td>
+<td>后台分屏</td>
+</tr>
+</tbody></table>
+<h2 id="艾锋源"><a href="#艾锋源" class="headerlink" title="艾锋源"></a>艾锋源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">http://apt.ss03.cn/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>April</td>
+<td>省电插件</td>
+</tr>
+<tr>
+<td>BypassRestrictionsPwd</td>
+<td>抹去访问限制密码</td>
+</tr>
+<tr>
+<td>IconCert 14</td>
+<td>签名后应用显示剩余时间</td>
+</tr>
+</tbody></table>
+<h2 id="ethxnn88源"><a href="#ethxnn88源" class="headerlink" title="ethxnn88源"></a>ethxnn88源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://ethxnn88.github.io/repo/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>VisibleIsland</td>
+<td>为老设备开启灵动岛</td>
+</tr>
+</tbody></table>
+<h2 id="Sugiuta源"><a href="#Sugiuta源" class="headerlink" title="Sugiuta源"></a>Sugiuta源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://sugiuta.github.io/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Nanobanners</td>
+<td>迷你通知横幅</td>
+</tr>
+<tr>
+<td>FrendaCC</td>
+<td>控制中心图标美化</td>
+</tr>
+<tr>
+<td>PlampyCC</td>
+<td>控制中心图标美化</td>
+</tr>
+<tr>
+<td>LPMNotification</td>
+<td>移除低于20%电量弹窗</td>
+</tr>
+<tr>
+<td>Fallen</td>
+<td>iPhone下雪</td>
+</tr>
+</tbody></table>
+<h2 id="udevs源"><a href="#udevs源" class="headerlink" title="udevs源"></a>udevs源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://udevsharold.github.io/repo</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>DockX</td>
+<td>在键盘底部增加更多实用按钮</td>
+</tr>
+<tr>
+<td>DebHoarder</td>
+<td>自动备份deb安装包</td>
+</tr>
+</tbody></table>
+<h2 id="KingPuffdaddi源"><a href="#KingPuffdaddi源" class="headerlink" title="KingPuffdaddi源"></a>KingPuffdaddi源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://kingpuffdaddi.github.io/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CCBalance</td>
+<td>控制中心添加音频平衡</td>
+</tr>
+<tr>
+<td>CCMono</td>
+<td>控制中心添加单声道模块</td>
+</tr>
+<tr>
+<td>AudioMix</td>
+<td>同时播放两个或多个音源</td>
+</tr>
+<tr>
+<td>AlwaysDark</td>
+<td>自定义App使用浅色或深色模式打开</td>
+</tr>
+</tbody></table>
+<h2 id="dixtdf源"><a href="#dixtdf源" class="headerlink" title="dixtdf源"></a>dixtdf源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://dixtdf.github.io/repo/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CCSupportShortcut</td>
+<td>控制中心添加快速打开 URL 模块</td>
+</tr>
+</tbody></table>
+<h2 id="0xkuj源-1"><a href="#0xkuj源-1" class="headerlink" title="0xkuj源"></a>0xkuj源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://0xkuj.github.io/kujman/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>StoreSwitcher 2</td>
+<td>App Store 快速切换账号</td>
+</tr>
+</tbody></table>
+<h2 id="Nathan源"><a href="#Nathan源" class="headerlink" title="Nathan源"></a>Nathan源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://nathan4s.lol/repo/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>InternalStorageSettings</td>
+<td>查看iPhone储存空间中系统数据</td>
+</tr>
+<tr>
+<td>gridswitcher</td>
+<td>让iPhone使用iPad设备网格样式的应用切换器</td>
+</tr>
+<tr>
+<td>Eneko</td>
+<td>动态视频壁纸</td>
+</tr>
+</tbody></table>
+<h2 id="Little-34306源"><a href="#Little-34306源" class="headerlink" title="Little 34306源"></a>Little 34306源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://34306.github.io/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>replaced</td>
+<td>删除手机设置关于本机页面里未知部件</td>
+</tr>
+</tbody></table>
+<h2 id="Install-Package-Files源"><a href="#Install-Package-Files源" class="headerlink" title="Install Package Files源"></a>Install Package Files源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://pkgfiles.github.io/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>MobileMeadow Reborn</td>
+<td>添加草地效果</td>
+</tr>
+<tr>
+<td>CanvasSync</td>
+<td>将正在播放的音乐封面作为壁纸</td>
+</tr>
+<tr>
+<td>Pokébox Reborn</td>
+<td>神奇宝贝风格的通知</td>
+</tr>
+<tr>
+<td>HarlemShake Reborn</td>
+<td>摇晃手机会播放哈莱姆摇摆音乐</td>
+</tr>
+</tbody></table>
+<h2 id="c1d3r源"><a href="#c1d3r源" class="headerlink" title="c1d3r源"></a>c1d3r源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://c1d3r.com/repo/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PullOver Pro</td>
+<td>侧边分屏</td>
+</tr>
+</tbody></table>
+<h2 id="雷锋源"><a href="#雷锋源" class="headerlink" title="雷锋源"></a>雷锋源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://apt.abcydia.com</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>AnyWhere</td>
+<td>虚拟定位插件</td>
+</tr>
+</tbody></table>
+<h2 id="jjolano源"><a href="#jjolano源" class="headerlink" title="jjolano源"></a>jjolano源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://ios.jjolano.me/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Shadow</td>
+<td>越狱屏蔽插件</td>
+</tr>
+</tbody></table>
+<h2 id="rpgfarm源"><a href="#rpgfarm源" class="headerlink" title="rpgfarm源"></a>rpgfarm源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://repo.rpgfarm.com/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A-Bypass</td>
+<td>越狱屏蔽插件</td>
+</tr>
+</tbody></table>
+<h2 id="incendo源"><a href="#incendo源" class="headerlink" title="incendo源"></a>incendo源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">https://repo.incendo.ws/</span><br><span class="line">https://xenpublic.incendo.ws/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ReProvision</td>
+<td>给IPA自签名</td>
+</tr>
+<tr>
+<td>Xen HTML</td>
+<td>向主页面和锁屏页面添加组件</td>
+</tr>
+</tbody></table>
+<h2 id="Pwn20wnd源"><a href="#Pwn20wnd源" class="headerlink" title="Pwn20wnd源"></a>Pwn20wnd源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">http://xnu.science/repo/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>NoPlsOCSP</td>
+<td>阻止苹果证书被注销</td>
+</tr>
+</tbody></table>
+<h2 id="Twickd源"><a href="#Twickd源" class="headerlink" title="Twickd源"></a>Twickd源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://repo.twickd.com/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Twister</td>
+<td>美化插件</td>
+</tr>
+<tr>
+<td>WaveAway</td>
+<td>界面元素自定义</td>
+</tr>
+<tr>
+<td>SettingsButtons</td>
+<td>为设置界面增加按钮</td>
+</tr>
+</tbody></table>
+<h2 id="kingmehu源"><a href="#kingmehu源" class="headerlink" title="kingmehu源"></a>kingmehu源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://kingmehu.yourepo.com/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PerfectTimeXS</td>
+<td>修改状态栏时间样式</td>
+</tr>
+</tbody></table>
+<h2 id="candoizo源"><a href="#candoizo源" class="headerlink" title="candoizo源"></a>candoizo源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://ndoizo.ca/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Bolders</td>
+<td>美观放大的文件夹扩展</td>
+</tr>
+</tbody></table>
+<h2 id="ryleyangus源"><a href="#ryleyangus源" class="headerlink" title="ryleyangus源"></a>ryleyangus源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">http://ryleyangus.com/repo/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Liberty Lite</td>
+<td>越狱屏蔽插件</td>
+</tr>
+</tbody></table>
+<h2 id="pixelomer源"><a href="#pixelomer源" class="headerlink" title="pixelomer源"></a>pixelomer源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">http://repo.pixelomer.com/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ModernDepictions</td>
+<td>让Cydia实现Sileo主题风格</td>
+</tr>
+<tr>
+<td>CallFavorites</td>
+<td>电话三维触控菜单显示收藏联系人</td>
+</tr>
+</tbody></table>
+<h2 id="tateu源"><a href="#tateu源" class="headerlink" title="tateu源"></a>tateu源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">http://tateu.net/repo/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>NextAlarm14</td>
+<td>显示下一个闹钟信息</td>
+</tr>
+<tr>
+<td>Moveable9</td>
+<td>自定义状态栏各个符号的位置或直接隐藏</td>
+</tr>
+<tr>
+<td>MooreBarX15</td>
+<td>状态栏自定义</td>
+</tr>
+</tbody></table>
+<h2 id="Litten-Love源"><a href="#Litten-Love源" class="headerlink" title="Litten Love源"></a>Litten Love源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://repo.litten.love/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Copypasta</td>
+<td>剪贴板管理器</td>
+</tr>
+</tbody></table>
+<h2 id="Johnzaro源"><a href="#Johnzaro源" class="headerlink" title="Johnzaro源"></a>Johnzaro源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://johnzaro.github.io/cydia/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PerfectNetworkSpeedInfo</td>
+<td>网速悬浮窗</td>
+</tr>
+</tbody></table>
+<h2 id="MiRO92源"><a href="#MiRO92源" class="headerlink" title="MiRO92源"></a>MiRO92源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://miro92.com/repo/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>LowLock</td>
+<td>锁屏低电量</td>
+</tr>
+</tbody></table>
+<h2 id="Kurrt源"><a href="#Kurrt源" class="headerlink" title="Kurrt源"></a>Kurrt源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://kurrt.com/repo/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>SafeShutdown</td>
+<td>软关机</td>
+</tr>
+</tbody></table>
+<h2 id="Secura源"><a href="#Secura源" class="headerlink" title="Secura源"></a>Secura源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://apt.securarepo.io/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Edge</td>
+<td>屏幕圆角加渐变彩条</td>
+</tr>
+</tbody></table>
+<h2 id="Nexus源"><a href="#Nexus源" class="headerlink" title="Nexus源"></a>Nexus源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://nexusrepo.kro.kr/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Xeon</td>
+<td>运营商自定义</td>
+</tr>
+</tbody></table>
+<h2 id="Nepeta源"><a href="#Nepeta源" class="headerlink" title="Nepeta源"></a>Nepeta源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://repo.nepeta.me/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ReachIt</td>
+<td>单手操作模式下上方空白处变成音乐播放器控制</td>
+</tr>
+<tr>
+<td>Selector</td>
+<td>实现Safari浏览器单句翻译</td>
+</tr>
+</tbody></table>
+<h2 id="r333d源"><a href="#r333d源" class="headerlink" title="r333d源"></a>r333d源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">http://cydia.r333d.com/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Cylinder</td>
+<td>主屏幕翻页动画</td>
+</tr>
+</tbody></table>
+<h2 id="xsf1re源"><a href="#xsf1re源" class="headerlink" title="xsf1re源"></a>xsf1re源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://repo.xsf1re.kr/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>FlyJB</td>
+<td>越狱屏蔽插件</td>
+</tr>
+</tbody></table>
+<h2 id="Geometric-Store源"><a href="#Geometric-Store源" class="headerlink" title="Geometric Store源"></a>Geometric Store源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://apt.geometricsoftware.se/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>IntelligentPass 4</td>
+<td>带特定蓝牙耳机或连接特定wifi时自动解锁</td>
+</tr>
+</tbody></table>
+<h2 id="PPSSPP源"><a href="#PPSSPP源" class="headerlink" title="PPSSPP源"></a>PPSSPP源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://cydia.ppsspp.org/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PPSSPP</td>
+<td>PSP模拟器</td>
+</tr>
+</tbody></table>
+<h2 id="shiftcmdk源"><a href="#shiftcmdk源" class="headerlink" title="shiftcmdk源"></a>shiftcmdk源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://shiftcmdk.github.io/repo/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PencilChargingIndicator</td>
+<td>拥有和Apple Pencil一样的充电动画</td>
+</tr>
+</tbody></table>
+<h2 id="evynw源"><a href="#evynw源" class="headerlink" title="evynw源"></a>evynw源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://evynw.github.io/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Evelyn’s Collection</td>
+<td>锁屏挂件</td>
+</tr>
+</tbody></table>
+<h2 id="esquillidev源"><a href="#esquillidev源" class="headerlink" title="esquillidev源"></a>esquillidev源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://esquillidev.github.io/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Lisa</td>
+<td>锁屏通知聚合</td>
+</tr>
+</tbody></table>
+<h2 id="kunderscore源"><a href="#kunderscore源" class="headerlink" title="kunderscore源"></a>kunderscore源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://kunderscore.gitlab.io/repo/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Priority Hub</td>
+<td>通知按App分类显示</td>
+</tr>
+</tbody></table>
+<h2 id="michyprima源"><a href="#michyprima源" class="headerlink" title="michyprima源"></a>michyprima源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">http://capt.dreamcode.it/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tinybar</td>
+<td>缩小通知横幅</td>
+</tr>
+</tbody></table>
+<h2 id="Dynastic源"><a href="#Dynastic源" class="headerlink" title="Dynastic源"></a>Dynastic源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://repo.dynastic.co/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Eyeplugs</td>
+<td>隐藏特定应用的通知</td>
+</tr>
+</tbody></table>
+<h2 id="revulate源"><a href="#revulate源" class="headerlink" title="revulate源"></a>revulate源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://revulate.dev/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CrashReporter</td>
+<td>记录插件问题</td>
+</tr>
+</tbody></table>
+<h2 id="DGh0st源"><a href="#DGh0st源" class="headerlink" title="DGh0st源"></a>DGh0st源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://DGh0st.github.io/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>FLEXall</td>
+<td>状态栏手势调用FLEX</td>
+</tr>
+</tbody></table>
+<h2 id="fidele007源"><a href="#fidele007源" class="headerlink" title="fidele007源"></a>fidele007源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://fidele007.github.io/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CydiaCounter</td>
+<td>统计Cydia所安装插件数量</td>
+</tr>
+</tbody></table>
+<h2 id="julioverne源"><a href="#julioverne源" class="headerlink" title="julioverne源"></a>julioverne源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://julioverne.github.io/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>WishDia</td>
+<td>Cydia愿望清单</td>
+</tr>
+<tr>
+<td>FlipConvert</td>
+<td>控制中心更多快捷方式</td>
+</tr>
+</tbody></table>
+<h2 id="DylanDuff源"><a href="#DylanDuff源" class="headerlink" title="DylanDuff源"></a>DylanDuff源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://dylanduff.com/repo/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>MissionControl</td>
+<td>控制中心自定义</td>
+</tr>
+</tbody></table>
+<h2 id="mumiantech源"><a href="#mumiantech源" class="headerlink" title="mumiantech源"></a>mumiantech源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">http://apt.mumiantech.com/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>NotifierDots</td>
+<td>iPhone X右上角通知图标</td>
+</tr>
+</tbody></table>
+<h2 id="vxbakerxv源"><a href="#vxbakerxv源" class="headerlink" title="vxbakerxv源"></a>vxbakerxv源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://vxbakerxv.github.io/repo/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>EmojiPort Fonts</td>
+<td>低版本的iOS系统使用最新的Emoji表情</td>
+</tr>
+</tbody></table>
+<h2 id="CP-Digital-Darkroom源"><a href="#CP-Digital-Darkroom源" class="headerlink" title="CP Digital Darkroom源"></a>CP Digital Darkroom源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://beta.cpdigitaldarkroom.com/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Barmoji</td>
+<td>为键盘底部添加常用Emoji</td>
+</tr>
+</tbody></table>
+<h2 id="dylv源"><a href="#dylv源" class="headerlink" title="dylv源"></a>dylv源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://winaviation.github.io/repo/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Liquid (Gl)ass</td>
+<td>iOS 26系统液态玻璃风格</td>
+</tr>
+</tbody></table>
+<h2 id="shepgoba源"><a href="#shepgoba源" class="headerlink" title="shepgoba源"></a>shepgoba源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://shepgobarepo.github.io/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>SettingsWidgets</td>
+<td>在设置页面显示小组件</td>
+</tr>
+</tbody></table>
+<h2 id="Ivano-Bilenchi源"><a href="#Ivano-Bilenchi源" class="headerlink" title="Ivano Bilenchi源"></a>Ivano Bilenchi源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">https://ib-soft.net/repo</span><br><span class="line">https://ib-soft.net/repo/beta</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>iCleaner Pro</td>
+<td>清理手机缓存垃圾</td>
+</tr>
+</tbody></table>
+<h2 id="alex-png源"><a href="#alex-png源" class="headerlink" title="alex_png源"></a>alex_png源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://alexpng.github.io/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CacheClearerX</td>
+<td>清理缓存</td>
+</tr>
+</tbody></table>
+<h2 id="Jbrownllama源"><a href="#Jbrownllama源" class="headerlink" title="Jbrownllama源"></a>Jbrownllama源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://jbrownllama.yourepo.com/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Shutter Depth Control</td>
+<td>实现人像模式景深控制</td>
+</tr>
+</tbody></table>
+<h2 id="Aesthyrica源"><a href="#Aesthyrica源" class="headerlink" title="Aesthyrica源"></a>Aesthyrica源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://aesthyrica.com/repo/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Aesthyrica</td>
+<td>Spotify增强</td>
+</tr>
+</tbody></table>
+<h2 id="R0wDrunner源"><a href="#R0wDrunner源" class="headerlink" title="R0wDrunner源"></a>R0wDrunner源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://r0wdrunner.github.io/repo/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tabsa</td>
+<td>Safari显示iPad样式</td>
+</tr>
+</tbody></table>
+<h2 id="LonestarX源"><a href="#LonestarX源" class="headerlink" title="LonestarX源"></a>LonestarX源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://repo.lonestarx.net/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>FullSafari</td>
+<td>Safari显示iPad样式</td>
+</tr>
+<tr>
+<td>ShowTouch</td>
+<td>录屏圆点</td>
+</tr>
+</tbody></table>
+<h2 id="abxyap源"><a href="#abxyap源" class="headerlink" title="abxyap源"></a>abxyap源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://abxyap.github.io/repo/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>HomeX</td>
+<td>旧机型使用iPhone X手势</td>
+</tr>
+</tbody></table>
+<h2 id="Haoict源"><a href="#Haoict源" class="headerlink" title="Haoict源"></a>Haoict源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://haoict.github.io/cydia/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>SneakyCam</td>
+<td>息屏拍照或录像</td>
+</tr>
+</tbody></table>
+<h2 id="PXCEX源"><a href="#PXCEX源" class="headerlink" title="PXCEX源"></a>PXCEX源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://paxcex.github.io/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>LocalIAPStore13</td>
+<td>破解应用内购</td>
+</tr>
+</tbody></table>
+<h2 id="Alfhaily-APT源"><a href="#Alfhaily-APT源" class="headerlink" title="Alfhaily APT源"></a>Alfhaily APT源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://apt.alfhaily.me/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Cercube for Youtube</td>
+<td>Youtube扩展</td>
+</tr>
+</tbody></table>
+<h2 id="jpet26源"><a href="#jpet26源" class="headerlink" title="jpet26源"></a>jpet26源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://jpet26.yourepo.com/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Youtube Tools</td>
+<td>Youtube扩展</td>
+</tr>
+</tbody></table>
+<h2 id="unlimapps源"><a href="#unlimapps源" class="headerlink" title="unlimapps源"></a>unlimapps源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">http://beta.unlimapps.com/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>App Admin</td>
+<td>App Store应用降级随意旧版</td>
+</tr>
+</tbody></table>
+<h2 id="Samg-is-a-Ninja源"><a href="#Samg-is-a-Ninja源" class="headerlink" title="Samg_is_a_Ninja源"></a>Samg_is_a_Ninja源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://samgisaninja.github.io/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Succession</td>
+<td>平刷工具</td>
+</tr>
+</tbody></table>
+<h2 id="x4-applegate源"><a href="#x4-applegate源" class="headerlink" title="x4-applegate源"></a>x4-applegate源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://repo.x4-applegate.com/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sileo Remover</td>
+<td>移除Sileo</td>
+</tr>
+</tbody></table>
+<h2 id="xninja源"><a href="#xninja源" class="headerlink" title="xninja源"></a>xninja源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">https://apt.xninja.xyz/</span><br><span class="line">https://apt.arx8x.net/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>System Info</td>
+<td>显示更多系统信息</td>
+</tr>
+</tbody></table>
+<h2 id="TheComputerWhisperer源"><a href="#TheComputerWhisperer源" class="headerlink" title="TheComputerWhisperer源"></a>TheComputerWhisperer源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://legitcomputerwhisperer.github.io/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>EZTweakList</td>
+<td>Cydia平台导出源地址以及插件列表</td>
+</tr>
+</tbody></table>
+<h2 id="hAcx源"><a href="#hAcx源" class="headerlink" title="hAcx源"></a>hAcx源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">http://hacx.org/repo/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Call Recorder&#x2F;SuperRecorder</td>
+<td>通话录音</td>
+</tr>
+</tbody></table>
+<h2 id="WilsontheWolf源"><a href="#WilsontheWolf源" class="headerlink" title="WilsontheWolf源"></a>WilsontheWolf源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://wilsonthewolf.github.io/repo/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>WebShade</td>
+<td>网页深色模式</td>
+</tr>
+</tbody></table>
+<h2 id="cemck源"><a href="#cemck源" class="headerlink" title="cemck源"></a>cemck源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://cemck.github.io/repo/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>KillX</td>
+<td>一键清理多任务后台</td>
+</tr>
+</tbody></table>
+<h2 id="m156-nrkvv源"><a href="#m156-nrkvv源" class="headerlink" title="m156@nrkvv源"></a>m156@nrkvv源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">http://m156nrkvv.g2.xrea.com/repo/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>EasyAppOrientation</td>
+<td>锁定应用程序方向</td>
+</tr>
+</tbody></table>
+<h2 id="旁门左道小一白源"><a href="#旁门左道小一白源" class="headerlink" title="旁门左道小一白源"></a>旁门左道小一白源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://sileo.top/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>微信助手密友</td>
+<td>使微信能够转发语音</td>
+</tr>
+</tbody></table>
+<h2 id="Haoict源-1"><a href="#Haoict源-1" class="headerlink" title="Haoict源"></a>Haoict源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://haoict.github.io/cydia/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Kill All Apps</td>
+<td>一键清理后台</td>
+</tr>
+</tbody></table>
+<h2 id="Arya-06源"><a href="#Arya-06源" class="headerlink" title="Arya 06源"></a>Arya 06源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://arya1106.github.io/repo/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>NappyTime14</td>
+<td>显示闹钟倒计时</td>
+</tr>
+</tbody></table>
+<h2 id="HackYouriPhone源"><a href="#HackYouriPhone源" class="headerlink" title="HackYouriPhone源"></a>HackYouriPhone源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://julio.hackyouriphone.org/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Cydown</td>
+<td>免费下载Cydia里的收费插件</td>
+</tr>
+</tbody></table>
+<h2 id="真皮源"><a href="#真皮源" class="headerlink" title="真皮源"></a>真皮源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://rootless.zq666.eu.org/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Hello Speed</td>
+<td>调节系统动画速度</td>
+</tr>
+<tr>
+<td>BlockAppUpdate</td>
+<td>屏蔽app更新</td>
+</tr>
+<tr>
+<td>120Hz Fix</td>
+<td>解锁动态刷新率80Hz到120Hz</td>
+</tr>
+</tbody></table>
+<h2 id="futur3sn0w源"><a href="#futur3sn0w源" class="headerlink" title="futur3sn0w源"></a>futur3sn0w源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://futur3sn0w.github.io/repo/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CCAster</td>
+<td>可编辑的控制中心</td>
+</tr>
+</tbody></table>
+<h2 id="Deno源"><a href="#Deno源" class="headerlink" title="Deno源"></a>Deno源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://6gr8.github.io/deno.io/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>LockTouchX</td>
+<td>为应用添加指纹、面容身份验证</td>
+</tr>
+</tbody></table>
+<h2 id="CokePokes源"><a href="#CokePokes源" class="headerlink" title="CokePokes源"></a>CokePokes源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://cokepokes.github.io/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>AppStore++</td>
+<td>应用降级</td>
+</tr>
+</tbody></table>
+<p>对于 AppStore++，若降级时发现无可用版本，可打开链接以查询特定应用版本的版本号 ID。复制要降级到的版本 ID，降级时点击 Manual Install，将 ID 填写到对话框即可。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://tools.lancely.tech/</span><br></pre></td></tr></table></figure>
+
+<h2 id="Cydia贴吧源"><a href="#Cydia贴吧源" class="headerlink" title="Cydia贴吧源"></a>Cydia贴吧源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">https://apt.cydiaba.cn/</span><br><span class="line">https://apt.abcydia.com/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CrackTool3</td>
+<td>破解收费插件</td>
+</tr>
+<tr>
+<td>WeChatCallKit</td>
+<td>使微信有系统电话的接听显示界面</td>
+</tr>
+</tbody></table>
+<h2 id="汉堡源"><a href="#汉堡源" class="headerlink" title="汉堡源"></a>汉堡源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://orig.shtm.best/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Fake5GA</td>
+<td>状态栏5G变成5GA</td>
+</tr>
+<tr>
+<td>FlexibleExpression</td>
+<td>给灵动岛添加炫酷动画</td>
+</tr>
+<tr>
+<td>NeoWave16</td>
+<td>iOS 18+苹果智能风格的Siri动画</td>
+</tr>
+<tr>
+<td>灵动空间</td>
+<td>给灵动岛加上炫酷的动画</td>
+</tr>
+</tbody></table>
+<h2 id="PhucDo源"><a href="#PhucDo源" class="headerlink" title="PhucDo源"></a>PhucDo源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://dobabaophuc1706.github.io/repo/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Badge Breathing</td>
+<td>呼吸角标</td>
+</tr>
+</tbody></table>
+<h2 id="CoreUX源"><a href="#CoreUX源" class="headerlink" title="CoreUX源"></a>CoreUX源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://therealhoodboy.github.io/coreux/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CC26</td>
+<td>控制中心变成液态玻璃风格</td>
+</tr>
+</tbody></table>
+<h2 id="iosdump源"><a href="#iosdump源" class="headerlink" title="iosdump源"></a>iosdump源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://iosdumpzzz.github.io/iosdump.repo/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CustomCCBg</td>
+<td>自定义控制中心背景</td>
+</tr>
+<tr>
+<td>Zone</td>
+<td>动态壁纸</td>
+</tr>
+<tr>
+<td>CustomCallBg</td>
+<td>自定义通话背景</td>
+</tr>
+<tr>
+<td>TrollCM</td>
+<td>触摸轨迹</td>
+</tr>
+<tr>
+<td>AppData</td>
+<td></td>
+</tr>
+<tr>
+<td>FreeGrid</td>
+<td>桌面图标随意摆放</td>
+</tr>
+</tbody></table>
+<h2 id="乌龙工作室源"><a href="#乌龙工作室源" class="headerlink" title="乌龙工作室源"></a>乌龙工作室源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://apt.82flex.com</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>DayNightSwitch</td>
+<td>让开关变成日和月样式</td>
+</tr>
+<tr>
+<td>ArtworkSpinner</td>
+<td>让锁屏音乐封面旋转起来</td>
+</tr>
+<tr>
+<td>TrollRecorder JB</td>
+<td>巨魔录音机越狱版</td>
+</tr>
+<tr>
+<td>TrollSpeed JB</td>
+<td>悬浮网速越狱版</td>
+</tr>
+<tr>
+<td>Write Now</td>
+<td>写作助手</td>
+</tr>
+<tr>
+<td>禁字决</td>
+<td>禁止App摇一摇跳转</td>
+</tr>
+<tr>
+<td>Unseen</td>
+<td>降低App对截图、录屏和隐藏图层标记的感知与干扰</td>
+</tr>
+<tr>
+<td>Touch-Viz</td>
+<td>触摸显示轨迹</td>
+</tr>
+</tbody></table>
+<h2 id="DXCOOL223源"><a href="#DXCOOL223源" class="headerlink" title="DXCOOL223源"></a>DXCOOL223源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://dxcool223-repo.github.io/repo/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Flex3</td>
+<td>程序修改器</td>
+</tr>
+</tbody></table>
+<h2 id="Cachexiaa源"><a href="#Cachexiaa源" class="headerlink" title="Cachexiaa源"></a>Cachexiaa源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://cachexiaa.github.io/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>UI Switches</td>
+<td>配合SnowBoard使用的开关按钮</td>
+</tr>
+</tbody></table>
+<h2 id="Tinyapps源"><a href="#Tinyapps源" class="headerlink" title="Tinyapps源"></a>Tinyapps源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://apt.tinyapps.cn/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>连个锤子</td>
+<td>修复越狱后国行设备无法联网问题</td>
+</tr>
+</tbody></table>
+<h2 id=""><a href="#" class="headerlink" title=""></a></h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://barabadev.com/</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Cydia Installer</td>
+<td>Cydia重制版</td>
+</tr>
+</tbody></table>
+<h2 id="Sparcave源"><a href="#Sparcave源" class="headerlink" title="Sparcave源"></a>Sparcave源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://spartacusdev.github.io/</span><br></pre></td></tr></table></figure>
+
+<h2 id="zSaaiq源"><a href="#zSaaiq源" class="headerlink" title="zSaaiq源"></a>zSaaiq源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://zsaaiq.github.io/jailbreakrepo/</span><br></pre></td></tr></table></figure>
+
+<h2 id="huami源"><a href="#huami源" class="headerlink" title="huami源"></a>huami源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://huami1314.github.io/devrepo/</span><br></pre></td></tr></table></figure>
+
+<h2 id="aReo源"><a href="#aReo源" class="headerlink" title="aReo源"></a>aReo源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://flex2areo.github.io/</span><br></pre></td></tr></table></figure>
+
+<h2 id="小猫源"><a href="#小猫源" class="headerlink" title="小猫源"></a>小猫源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://ketty0725.github.io/repo/</span><br></pre></td></tr></table></figure>
+
+<h2 id="Alo源"><a href="#Alo源" class="headerlink" title="Alo源"></a>Alo源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://alo.works/</span><br></pre></td></tr></table></figure>
+
+<h2 id="pulandres源"><a href="#pulandres源" class="headerlink" title="pulandres源"></a>pulandres源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://pulandres.me/repo/</span><br></pre></td></tr></table></figure>
+<h2 id="Hi客源"><a href="#Hi客源" class="headerlink" title="Hi客源"></a>Hi客源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">http://repo.qqtlr.com/</span><br></pre></td></tr></table></figure>
+
+<h2 id="rpetrich源"><a href="#rpetrich源" class="headerlink" title="rpetrich源"></a>rpetrich源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://rpetri.ch/repo/</span><br></pre></td></tr></table></figure>
+
+<h2 id="ReJail源"><a href="#ReJail源" class="headerlink" title="ReJail源"></a>ReJail源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://rejail.ru/</span><br></pre></td></tr></table></figure>
+
+<h2 id="威锋源"><a href="#威锋源" class="headerlink" title="威锋源"></a>威锋源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">http://repo.feng.com/</span><br></pre></td></tr></table></figure>
+
+<h2 id="Dhinak源"><a href="#Dhinak源" class="headerlink" title="Dhinak源"></a>Dhinak源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://dhinakg.github.io/repo/</span><br></pre></td></tr></table></figure>
+<h2 id="Sileo-Night作者源"><a href="#Sileo-Night作者源" class="headerlink" title="Sileo Night作者源"></a>Sileo Night作者源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://repo.anamy.gay</span><br></pre></td></tr></table></figure>
+
+<h2 id="rob311源"><a href="#rob311源" class="headerlink" title="rob311源"></a>rob311源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://cydia.rob311.com/repo/</span><br></pre></td></tr></table></figure>
+
+<h2 id="Luna源"><a href="#Luna源" class="headerlink" title="Luna源"></a>Luna源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://repo.alexia.lol/</span><br></pre></td></tr></table></figure>
+
+<h2 id="NiceiOS源"><a href="#NiceiOS源" class="headerlink" title="NiceiOS源"></a>NiceiOS源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://repo.niceios.com/</span><br></pre></td></tr></table></figure>
+
+<h2 id="NoW源"><a href="#NoW源" class="headerlink" title="NoW源"></a>NoW源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://nowisdev.github.io/</span><br></pre></td></tr></table></figure>
+
+<h2 id="Randy420源"><a href="#Randy420源" class="headerlink" title="Randy420源"></a>Randy420源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://randy-420.github.io/</span><br></pre></td></tr></table></figure>
+
+<h2 id="nicho1asdev源"><a href="#nicho1asdev源" class="headerlink" title="nicho1asdev源"></a>nicho1asdev源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://repo.nicho1as.dev</span><br></pre></td></tr></table></figure>
+
+<h2 id="IArrays源"><a href="#IArrays源" class="headerlink" title="IArrays源"></a>IArrays源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">http://apt.iarrays.com/</span><br></pre></td></tr></table></figure>
+
+<h2 id="Luki源"><a href="#Luki源" class="headerlink" title="Luki源"></a>Luki源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://luki120.github.io/</span><br></pre></td></tr></table></figure>
+
+<h2 id="fiore源"><a href="#fiore源" class="headerlink" title="fiore源"></a>fiore源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://donato-fiore.github.io/repo/</span><br></pre></td></tr></table></figure>
+
+<h2 id="sourcelocation源"><a href="#sourcelocation源" class="headerlink" title="sourcelocation源"></a>sourcelocation源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://sourcelocation.github.io/repo/</span><br></pre></td></tr></table></figure>
+
+<h2 id="DTCalabro源"><a href="#DTCalabro源" class="headerlink" title="DTCalabro源"></a>DTCalabro源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://dtcalabro.github.io/repo/</span><br></pre></td></tr></table></figure>
+
+<h2 id="MirO92源"><a href="#MirO92源" class="headerlink" title="MirO92源"></a>MirO92源</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">http://miro92.com/repo</span><br></pre></td></tr></table></figure>
+
+<h2 id="其它"><a href="#其它" class="headerlink" title="其它"></a>其它</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br></pre></td><td class="code"><pre><span class="line">https://apt.bingner.com/</span><br><span class="line">http://apt.modmyi.com/</span><br><span class="line">http://cydia.zodttd.com/repo/cydia/</span><br><span class="line">http://mrmadtw.github.io/repo/</span><br><span class="line">https://repo.initnil.com/</span><br><span class="line">https://apt.initnil.com/</span><br><span class="line">https://ibreak.yourepo.com/</span><br><span class="line">https://apt.iphoneba.cn/</span><br><span class="line">https://repo.cydiabc.top/</span><br><span class="line">http://apt.coolstar.xyz/</span><br><span class="line">http://ibreak.yourepo.com/</span><br><span class="line">https://kanam.me/repo/</span><br><span class="line">https://soda-ldz.yourepo.com/</span><br><span class="line">https://sileo.top/</span><br><span class="line">https://cydia.kiiimo.org/</span><br><span class="line">https://apt.cydiakk.com/</span><br><span class="line">https://apt.abcydia.com/</span><br><span class="line">https://apt.cydia.love/</span><br><span class="line">https://apt.cydiavip.com/</span><br><span class="line">https://apt.wxhbts.com/</span><br><span class="line">https://apt.cydiami.com/</span><br><span class="line">https://apt.Fcydia.com/</span><br><span class="line">http://zlxdike.github.io/repo/</span><br><span class="line">https://henrikssonbrothers.com/cydia/repo/</span><br><span class="line">https://repo.openpack.io/</span><br><span class="line">https://repo.menushka.ca/</span><br><span class="line">https://creaturesurvive.github.io/</span><br><span class="line">https://repo.anthopak.dev/</span><br><span class="line">https://captinc.me/</span><br><span class="line">https://jb365.github.io/</span><br><span class="line">https://repo.1conan.com/</span><br><span class="line">https://tweak.mario.net.in/</span><br><span class="line">https://repo.xyaman.xyz/</span><br><span class="line">https://nni43-repo.herokuapp.com/</span><br><span class="line">https://www.icaughtuapp.com/repo/</span><br><span class="line">https://midkin.eu/repo/</span><br><span class="line">https://repoiz.github.io/repoiz/</span><br><span class="line">https://denialpan.github.io/</span><br><span class="line">https://repo.chr1s.dev/</span><br><span class="line">https://repo.titand3v.com/</span><br><span class="line">https://cydia.alexbeals.com/</span><br><span class="line">https://foxfort.yourepo.com/</span><br><span class="line">https://galacticdev.me/</span><br><span class="line">https://repo.krit.me/</span><br><span class="line">http://repo.qwertyuiop1379.com:7777/</span><br><span class="line">https://shepgoba.github.io/</span><br><span class="line">https://repo.tr1fecta.co/</span><br><span class="line">https://repo.basepack.co/</span><br><span class="line">https://repo.festival.tf/</span><br><span class="line">https://myxxdev.github.io/</span><br><span class="line">https://xia0z.github.io/</span><br><span class="line">https://halo-michael.github.io/repo/</span><br><span class="line">https://repo.yfyf.fun/</span><br><span class="line">https://lzsxcl.github.io/repo/</span><br><span class="line">http://apt.clezz.com/</span><br><span class="line">http://repo.auxiliudev.com</span><br><span class="line">http://beta.sparkservers.co.uk</span><br><span class="line">http://repo.auxiliumdev.com</span><br><span class="line">https://repo.xarold.com/</span><br><span class="line">http://julio.xarold.com/</span><br><span class="line">http://getdelta.co/</span><br></pre></td></tr></table></figure>
+
+<h1 id="其它插件"><a href="#其它插件" class="headerlink" title="其它插件"></a>其它插件</h1><p>插件库如下。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"># 越狱插件搜索</span><br><span class="line">https://www.ios-repo-updates.com/</span><br><span class="line">https://jlippold.github.io/tweakCompatible/</span><br><span class="line"></span><br><span class="line"># Packix付费插件合集</span><br><span class="line">链接 / https://pan.baidu.com/s/1OnBL77Tqn1og7iw3K90w2A</span><br><span class="line">密码 / zeg8</span><br></pre></td></tr></table></figure>
+
+<p>部分可用插件如下。</p>
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>AppSync</td>
+<td>配合AFC2使用</td>
+</tr>
+<tr>
+<td>OpenSSH</td>
+<td>电脑与手机连接的SSH通道</td>
+</tr>
+<tr>
+<td>WeChatJailbreakHook</td>
+<td>屏蔽微信越狱检测</td>
+</tr>
+<tr>
+<td>CopyLog</td>
+<td>剪贴板管理神器</td>
+</tr>
+<tr>
+<td>Crane</td>
+<td>为每个应用程序创建多个容器</td>
+</tr>
+<tr>
+<td>WeChatCallk</td>
+<td>微信添加Callkit功能</td>
+</tr>
+<tr>
+<td>ShortLook</td>
+<td>优雅通知</td>
+</tr>
+<tr>
+<td>CallBar X</td>
+<td>来电通话显示插件</td>
+</tr>
+<tr>
+<td>Titan</td>
+<td>画中画插件</td>
+</tr>
+<tr>
+<td>Scorpion</td>
+<td>通话窗口插件</td>
+</tr>
+<tr>
+<td>Velox Reloaded</td>
+<td>桌面小组件插件</td>
+</tr>
+<tr>
+<td>Back Tap</td>
+<td>轻点背面插件</td>
+</tr>
+<tr>
+<td>WiFi Passwords</td>
+<td>查看连接过的Wi-Fi密码</td>
+</tr>
+<tr>
+<td>KillMyApps</td>
+<td>锁屏不杀后台插件</td>
+</tr>
+<tr>
+<td>BetterShutdown</td>
+<td>替关机键增加重启和注销选项</td>
+</tr>
+<tr>
+<td>CrackTool3</td>
+<td>一键免费激活插件的内购项目</td>
+</tr>
+<tr>
+<td>VideoAdsSpeed</td>
+<td>视频软件广告跳过</td>
+</tr>
+<tr>
+<td>FingerTouch</td>
+<td>让Home键实现触控操作</td>
+</tr>
+<tr>
+<td>Carrierizer</td>
+<td>自定义运营商名称</td>
+</tr>
+<tr>
+<td>Anemone</td>
+<td>美化主题的平台</td>
+</tr>
+<tr>
+<td>UnSub</td>
+<td>屏蔽越狱检测</td>
+</tr>
+<tr>
+<td>FakeClockUp</td>
+<td>系统加速</td>
+</tr>
+<tr>
+<td>Fiza File</td>
+<td>文件管理器</td>
+</tr>
+<tr>
+<td>Netfix Cydia</td>
+<td>修复联网问题</td>
+</tr>
+<tr>
+<td>NGXPlay11</td>
+<td>CarPlay 解锁</td>
+</tr>
+<tr>
+<td>Liberty Lite</td>
+<td>屏蔽越狱检测</td>
+</tr>
+<tr>
+<td>Rollectra</td>
+<td>IOS11.3~11.4B3平刷系统</td>
+</tr>
+<tr>
+<td>SemiRestore11</td>
+<td>IOS11.3~11.4B3平刷系统</td>
+</tr>
+<tr>
+<td>BioProtect X</td>
+<td>指纹&#x2F;面部加密</td>
+</tr>
+<tr>
+<td>PreferenceOrganizer</td>
+<td>设置分类</td>
+</tr>
+<tr>
+<td>AppSync Unified</td>
+<td>关闭签名</td>
+</tr>
+<tr>
+<td>NoBetaNag</td>
+<td>屏蔽beta提示</td>
+</tr>
+<tr>
+<td>iCleaner Pro</td>
+<td>系统清理</td>
+</tr>
+<tr>
+<td>Extender X</td>
+<td>签名续签</td>
+</tr>
+<tr>
+<td>NoMoreSApps</td>
+<td>x全屏应用</td>
+</tr>
+<tr>
+<td>April</td>
+<td>极限省电</td>
+</tr>
+<tr>
+<td>Icon Renamer</td>
+<td>自定义APP名称</td>
+</tr>
+<tr>
+<td>DoubleTapLock</td>
+<td>双击桌面屏幕锁屏</td>
+</tr>
+<tr>
+<td>ForceInPicture</td>
+<td>视频画中画</td>
+</tr>
+<tr>
+<td>Apps Manager</td>
+<td>应用数据清除&#x2F;备份&#x2F;恢复&#x2F;传输等管理工具</td>
+</tr>
+<tr>
+<td>BioProtect X</td>
+<td>应用与控制中心开关等指纹或面部解锁加密</td>
+</tr>
+<tr>
+<td>BetterCCXI</td>
+<td>更新添加 iOS 11 控制中心天气显示</td>
+</tr>
+<tr>
+<td>PreviewBegone</td>
+<td>去除截图左下角预览</td>
+</tr>
+<tr>
+<td>WeatherVane</td>
+<td>一款可以在控制中心快速切换WIFI 和蓝牙设备的插件</td>
+</tr>
+<tr>
+<td>DoubleTapLock</td>
+<td>一款快速锁屏插件</td>
+</tr>
+<tr>
+<td>LetMeknow</td>
+<td>电话接通震动提醒插件</td>
+</tr>
+<tr>
+<td>RealCC</td>
+<td>可以在控制中心真正的关闭WiFi 和蓝牙</td>
+</tr>
+<tr>
+<td>Snapper 2</td>
+<td>截图增强插件</td>
+</tr>
+<tr>
+<td>EzCC</td>
+<td>款为控制中心添加更多快捷按钮的插件</td>
+</tr>
+<tr>
+<td>ShowTouch</td>
+<td>一款显示屏幕触控操作的插件</td>
+</tr>
+<tr>
+<td>ShieldXI</td>
+<td>一款程序锁插件</td>
+</tr>
+<tr>
+<td>MagSafe</td>
+<td>连接充电时手机弹出MagSafe充电画面</td>
+</tr>
+<tr>
+<td>Titan</td>
+<td>iOS 13画中画插件</td>
+</tr>
+<tr>
+<td>Vesta</td>
+<td>iOS 13右下角上滑呼出资源库</td>
+</tr>
+<tr>
+<td>Pinnie</td>
+<td>iOS 13把信息中常联系人置顶</td>
+</tr>
+<tr>
+<td>Ares</td>
+<td>把Siri样式变成卡片或者横幅</td>
+</tr>
+<tr>
+<td>Quorra</td>
+<td>iOS 13仿 iOS 14 摄录提示</td>
+</tr>
+<tr>
+<td>Scorpion</td>
+<td>设置来电通知窗口</td>
+</tr>
+<tr>
+<td>Velox Reloaded</td>
+<td>桌面应用可展开类似于iOS 14小组件</td>
+</tr>
+<tr>
+<td>Flex3</td>
+<td>程序修改器</td>
+</tr>
+<tr>
+<td>LocallAPStore</td>
+<td>内购破解</td>
+</tr>
+<tr>
+<td>抖音不能停</td>
+<td></td>
+</tr>
+<tr>
+<td>LockPlusPro</td>
+<td>锁屏主题平台</td>
+</tr>
+<tr>
+<td>Anemone</td>
+<td>主题平台</td>
+</tr>
+<tr>
+<td>Zeppelin</td>
+<td>运营商个性化</td>
+</tr>
+<tr>
+<td>ColorBadges</td>
+<td>彩色角标</td>
+</tr>
+<tr>
+<td>ModernXI</td>
+<td>不一样的信息通知风格</td>
+</tr>
+<tr>
+<td>ColorBanners 2</td>
+<td>信息通知彩色风格</td>
+</tr>
+<tr>
+<td>GPSmaster</td>
+<td>虚拟定位、虚拟导航</td>
+</tr>
+<tr>
+<td>Anywhere!</td>
+<td>更改手机定位与手机型号</td>
+</tr>
+<tr>
+<td>Fake GPS Pro</td>
+<td>虚拟定位</td>
+</tr>
+<tr>
+<td>LoactionFakerX</td>
+<td>虚拟定位</td>
+</tr>
+<tr>
+<td>Cylinder</td>
+<td>桌面翻页特效</td>
+</tr>
+<tr>
+<td>BetterCCXI</td>
+<td>控制中心增强</td>
+</tr>
+<tr>
+<td>WiFi Passwd</td>
+<td>密码备忘录</td>
+</tr>
+<tr>
+<td>FloatingDockXI</td>
+<td>悬浮DocK</td>
+</tr>
+<tr>
+<td>batteryNotch</td>
+<td>电池刘海</td>
+</tr>
+<tr>
+<td>App Admin</td>
+<td>应用降级</td>
+</tr>
+<tr>
+<td>NoMoreSApps</td>
+<td>x全屏应用</td>
+</tr>
+<tr>
+<td>AnyWhere</td>
+<td>虚拟定位+修改机型</td>
+</tr>
+<tr>
+<td>ToneEnabler</td>
+<td>手动拖入铃声</td>
+</tr>
+<tr>
+<td>BatteryLife</td>
+<td>电池信息</td>
+</tr>
+<tr>
+<td>CarBridge</td>
+<td>CarPlay汽车互联</td>
+</tr>
+<tr>
+<td>Xen HTML</td>
+<td>锁屏与桌面挂件的搭载平台</td>
+</tr>
+<tr>
+<td>Boxy 3</td>
+<td>强大的桌面图标布局自定义工具</td>
+</tr>
+<tr>
+<td>BeGreen</td>
+<td>自定义电池符号</td>
+</tr>
+<tr>
+<td>FullSafari</td>
+<td>Safari实现iPad标签页浏览模式</td>
+</tr>
+<tr>
+<td>Riveria</td>
+<td>美化插件</td>
+</tr>
+<tr>
+<td>Shortlook</td>
+<td>漂亮的动画通知</td>
+</tr>
+<tr>
+<td>Scorpion</td>
+<td>来电窗口迷你化</td>
+</tr>
+<tr>
+<td>RealCC</td>
+<td>控制中心直接关闭Wi-Fi与蓝牙而不是之前的断开当前连接</td>
+</tr>
+<tr>
+<td>LocationService</td>
+<td>控制中心添加定位开关</td>
+</tr>
+<tr>
+<td>ClearBadges3DTouch10</td>
+<td>通过3D Touch清理应用角标通知</td>
+</tr>
+<tr>
+<td>AnimationsBeFast</td>
+<td>动画加速</td>
+</tr>
+<tr>
+<td>ConditionalWiFi5</td>
+<td>解决越狱之后新下载的APP没有联网权限的问题</td>
+</tr>
+<tr>
+<td>Bakgrunnur</td>
+<td>保持程序在后台运行</td>
+</tr>
+<tr>
+<td>DenyPhotoAlbums</td>
+<td>隐藏照片应用里没必要的分类相簿</td>
+</tr>
+<tr>
+<td>Cr4shed</td>
+<td>崩溃报告记录</td>
+</tr>
+<tr>
+<td>Batchomatic</td>
+<td>插件备份</td>
+</tr>
+<tr>
+<td>addsource</td>
+<td>Cydia源管理增强</td>
+</tr>
+<tr>
+<td>Camera Tools</td>
+<td>相机增强</td>
+</tr>
+<tr>
+<td>TapVideoConfig</td>
+<td>在相机视频&#x2F;慢动作里切换拍摄大小</td>
+</tr>
+<tr>
+<td>DeleteForever</td>
+<td>永久删除照片</td>
+</tr>
+<tr>
+<td>QuickMarkup</td>
+<td>将标记按钮添加到照片编辑工具栏</td>
+</tr>
+<tr>
+<td>PhotoSize</td>
+<td>查看照片应用图片大小</td>
+</tr>
+<tr>
+<td>Snapper 2</td>
+<td>截图插件</td>
+</tr>
+<tr>
+<td>Sentinel</td>
+<td>防止手机关机后需重新越狱</td>
+</tr>
+<tr>
+<td>PowerSelector</td>
+<td>快速注销、关机、软重启</td>
+</tr>
+<tr>
+<td>AppData</td>
+<td>查看APP数据</td>
+</tr>
+<tr>
+<td>AppTweak13</td>
+<td>应用上滑显示应用详情</td>
+</tr>
+<tr>
+<td>Apps Manager</td>
+<td>应用数据管理</td>
+</tr>
+<tr>
+<td>Safari Features</td>
+<td>Safari显示iPad样式</td>
+</tr>
+<tr>
+<td>ForceInPicture</td>
+<td>开启自带浏览器视频画中画</td>
+</tr>
+<tr>
+<td>GestureXS</td>
+<td>仿iPhone X手势</td>
+</tr>
+<tr>
+<td>KillX Pro</td>
+<td>一键清理后台</td>
+</tr>
+<tr>
+<td>CCTomizer</td>
+<td>系统调整插件</td>
+</tr>
+<tr>
+<td>FakeModel</td>
+<td>伪装设备机型</td>
+</tr>
+<tr>
+<td>MilkyWay 2</td>
+<td>分屏插件</td>
+</tr>
+<tr>
+<td>iNoSleep</td>
+<td>锁屏不断开Wi-Fi</td>
+</tr>
+<tr>
+<td>NotesCreationDate13</td>
+<td>备忘录显示创建和修改的日期</td>
+</tr>
+<tr>
+<td>BatteryRamp</td>
+<td>加速充电插件</td>
+</tr>
+<tr>
+<td>ScreenRecording Time</td>
+<td>显示录屏时长</td>
+</tr>
+<tr>
+<td>SwipeToDeleteContact</td>
+<td>在iPhone通讯录里左滑删除名片</td>
+</tr>
+<tr>
+<td>Slice 3</td>
+<td>应用多开</td>
+</tr>
+<tr>
+<td>ECG Enabler</td>
+<td>国行Apple Watch开通ECG</td>
+</tr>
+<tr>
+<td>ModernSettings</td>
+<td>为设置页提供更多选项</td>
+</tr>
+<tr>
+<td>SnapBack</td>
+<td>创建系统快照</td>
+</tr>
+</tbody></table>
+<p>部分可直接下载的插件如下。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br><span class="line">132</span><br><span class="line">133</span><br><span class="line">134</span><br><span class="line">135</span><br><span class="line">136</span><br><span class="line">137</span><br><span class="line">138</span><br><span class="line">139</span><br><span class="line">140</span><br><span class="line">141</span><br><span class="line">142</span><br><span class="line">143</span><br><span class="line">144</span><br><span class="line">145</span><br><span class="line">146</span><br><span class="line">147</span><br><span class="line">148</span><br><span class="line">149</span><br><span class="line">150</span><br><span class="line">151</span><br><span class="line">152</span><br><span class="line">153</span><br><span class="line">154</span><br><span class="line">155</span><br><span class="line">156</span><br><span class="line">157</span><br><span class="line">158</span><br><span class="line">159</span><br><span class="line">160</span><br><span class="line">161</span><br><span class="line">162</span><br><span class="line">163</span><br><span class="line">164</span><br><span class="line">165</span><br><span class="line">166</span><br><span class="line">167</span><br><span class="line">168</span><br><span class="line">169</span><br><span class="line">170</span><br><span class="line">171</span><br><span class="line">172</span><br><span class="line">173</span><br><span class="line">174</span><br><span class="line">175</span><br><span class="line">176</span><br><span class="line">177</span><br><span class="line">178</span><br><span class="line">179</span><br><span class="line">180</span><br><span class="line">181</span><br><span class="line">182</span><br><span class="line">183</span><br><span class="line">184</span><br><span class="line">185</span><br><span class="line">186</span><br><span class="line">187</span><br><span class="line">188</span><br><span class="line">189</span><br><span class="line">190</span><br><span class="line">191</span><br><span class="line">192</span><br><span class="line">193</span><br><span class="line">194</span><br><span class="line">195</span><br><span class="line">196</span><br><span class="line">197</span><br><span class="line">198</span><br><span class="line">199</span><br><span class="line">200</span><br><span class="line">201</span><br><span class="line">202</span><br><span class="line">203</span><br><span class="line">204</span><br><span class="line">205</span><br><span class="line">206</span><br></pre></td><td class="code"><pre><span class="line"># AppStore Troller，在AppStore获取/购买一个高于当前系统版本的App</span><br><span class="line">https://github.com/mineek/appstoretroller</span><br><span class="line"></span><br><span class="line"># PermasigneriOS，iOS14.0-15.4.1生成永久版绕过签名App</span><br><span class="line">https://github.com/powenn/permasigneriOS</span><br><span class="line"></span><br><span class="line"># Derootifier，转无根插件</span><br><span class="line">https://github.com/haxi0/Derootifier</span><br><span class="line"></span><br><span class="line"># SixteenMusic，iOS 16系统风格的锁屏音乐播放器</span><br><span class="line">https://www.123pan.com/s/vgn0Vv-DkfFv.html</span><br><span class="line"></span><br><span class="line"># Witcher，应用切换器</span><br><span class="line">https://github.com/MatoiDev/Witcher</span><br><span class="line"></span><br><span class="line"># OCD，角标个性化</span><br><span class="line">https://www.123pan.com/s/vgn0Vv-zj4Fv.html</span><br><span class="line"></span><br><span class="line"># ClassicFolders，iOS 6风格的经典文件夹插件</span><br><span class="line"># ClassicFolders 3原版，支持iOS 13-14</span><br><span class="line">https://github.com/coolstar/classicfolders3-oss/</span><br><span class="line"># ClassicFolders 3编译版，支持iOS 15</span><br><span class="line">https://github.com/Lizynz/classicfolders3-oss/</span><br><span class="line"># ClassicFolders 2，支持 iOS 7-12</span><br><span class="line">https://github.com/coolstar/classicfolders2</span><br><span class="line"></span><br><span class="line"># No2Theft，保护手机</span><br><span class="line">https://www.123pan.com/s/vgn0Vv-TF4Fv.html</span><br><span class="line"></span><br><span class="line"># Bubble Apps，将常用应用像悬浮的泡泡一样显示</span><br><span class="line">https://www.123pan.com/s/vgn0Vv-13fFv.html</span><br><span class="line"></span><br><span class="line"># KuKu，横幅通知个性化类型</span><br><span class="line">https://www.123pan.com/s/vgn0Vv-QpxFv.html</span><br><span class="line"></span><br><span class="line"># Ventana，Windows 10风格的锁屏美化插件，支持iOS 8-14</span><br><span class="line">https://github.com/coolstar/ventana</span><br><span class="line"></span><br><span class="line"># ClassicLockScreen，经典锁屏插件，支持iOS 7-9</span><br><span class="line">https://github.com/coolstar/classiclockscreen</span><br><span class="line"></span><br><span class="line"># 3DSwitcher 2，3D 风格的应用切换器插件，支持iOS 9-10</span><br><span class="line">https://github.com/coolstar/3dswitcher2</span><br><span class="line"></span><br><span class="line"># Anemone，主题插件，支持iOS 11-13</span><br><span class="line">https://github.com/coolstar/anemone3</span><br><span class="line">https://github.com/coolstar/Anemone-app</span><br><span class="line">https://github.com/coolstar/anemone3extensions</span><br><span class="line"></span><br><span class="line"># Sleipnizer，Safari浏览器手势</span><br><span class="line">https://www.123pan.com/s/vgn0Vv-HmmFv.html</span><br><span class="line"></span><br><span class="line"># SafariX，Safari浏览器增强</span><br><span class="line">https://www.123pan.com/s/vgn0Vv-scoFv.html</span><br><span class="line"></span><br><span class="line"># TwistNTurn，智能旋转</span><br><span class="line">https://www.123pan.com/s/vgn0Vv-3AmFv.html</span><br><span class="line"></span><br><span class="line"># Ring，控制中心音量扩展</span><br><span class="line">https://www.123pan.com/s/vgn0Vv-4mmFv.html</span><br><span class="line"></span><br><span class="line"># SmartNotifications，智能通知</span><br><span class="line">https://www.123pan.com/s/vgn0Vv-somFv.html</span><br><span class="line"></span><br><span class="line"># Lynx 2，终极定制插件</span><br><span class="line">https://www.123pan.com/s/vgn0Vv-XdoFv.html</span><br><span class="line"></span><br><span class="line"># SimpleTime，修改锁屏时间和日期</span><br><span class="line">https://www.123pan.com/s/vgn0Vv-CQfFv.html</span><br><span class="line"></span><br><span class="line"># Vē，通知记录器</span><br><span class="line">https://github.com/AlexandraAurora/Ve</span><br><span class="line"></span><br><span class="line"># Pinnacle，App堆栈式插件</span><br><span class="line">https://www.123pan.com/s/vgn0Vv-6L1Fv.html</span><br><span class="line"></span><br><span class="line"># BigShot，一键长截图</span><br><span class="line">https://github.com/jontelang/BigShotJbSnapper3Plugin/tree/main/packages</span><br><span class="line"></span><br><span class="line"># Jade，控制中心美化</span><br><span class="line">https://www.123pan.com/s/vgn0Vv-0K9Fv.html</span><br><span class="line"></span><br><span class="line"># IPA Ranger，IPA下载器</span><br><span class="line">https://github.com/0xkuj/IPARanger</span><br><span class="line"></span><br><span class="line"># SmartNetwork，智能网络</span><br><span class="line">https://www.123pan.com/s/vgn0Vv-03mFv.html</span><br><span class="line"></span><br><span class="line"># Sleepizy 2，睡前音乐管理器</span><br><span class="line">https://www.123pan.com/s/vgn0Vv-XGoFv.html</span><br><span class="line"></span><br><span class="line"># Mineland，灵动岛下移</span><br><span class="line">https://github.com/34306/mineland</span><br><span class="line"></span><br><span class="line"># upsidedowned，颠倒显示</span><br><span class="line">https://github.com/34306/upsidedowned</span><br><span class="line"></span><br><span class="line"># Apple File Conduit &quot;2&quot;，允许计算机应用程序，通过 USB 访问设备完整的文件系统</span><br><span class="line">https://github.com/Cannathea/afc2d-arm64</span><br><span class="line"></span><br><span class="line"># WTVRBGLauncher，输入法语音转文字免跳转</span><br><span class="line">https://github.com/Lessica/WTVRBGLauncher</span><br><span class="line"></span><br><span class="line"># RemoveWidgetBackground，移除iOS系统小组件背景</span><br><span class="line">https://github.com/Lessica/RemoveWidgetBackground</span><br><span class="line"></span><br><span class="line"># Griddy，图标随意摆</span><br><span class="line">https://www.123684.com/s/vgn0Vv-ZkMFv</span><br><span class="line"></span><br><span class="line"># CC18，将控制中心模块变成圆形</span><br><span class="line">https://github.com/dayanch96/CC18</span><br><span class="line"></span><br><span class="line"># 禁字诀，禁止指定App摇一摇跳转</span><br><span class="line">https://www.123865.com/s/vgn0Vv-uXBFv</span><br><span class="line"></span><br><span class="line"># Colorful Wallpaper X，动态光影壁纸</span><br><span class="line">https://www.123pan.com/s/vgn0Vv-PgaFv</span><br><span class="line"></span><br><span class="line"># NotificationsGroupCount，计算锁屏分组通知数量</span><br><span class="line">https://www.123684.com/s/vgn0Vv-LaMFv</span><br><span class="line"></span><br><span class="line"># 土拨鼠综合助手</span><br><span class="line">https://share.weiyun.com/3l8BCWg0</span><br><span class="line"></span><br><span class="line"># Autotouch，录制手指操作，然后自动重复操作</span><br><span class="line">链接 / https://pan.baidu.com/s/1CeEpOs3aM-bSsZ7yLONHDw</span><br><span class="line">提取码 / 0fwD</span><br><span class="line"></span><br><span class="line"># Centra，自定义控制中心模块大小</span><br><span class="line">https://www.123684.com/s/vgn0Vv-7EwFv</span><br><span class="line"></span><br><span class="line"># Appaze 3，App特定设置</span><br><span class="line">https://pan.quark.cn/s/cfe1ff686c8d</span><br><span class="line"></span><br><span class="line"># Bridge，iOS体验watchOS桌面布局</span><br><span class="line">https://www.123684.com/s/vgn0Vv-feMFv</span><br><span class="line"></span><br><span class="line"># Shijima，桌面宠物</span><br><span class="line">https://pan.quark.cn/s/c3fe4fc2b437</span><br><span class="line">https://www.123684.com/s/vgn0Vv-fZMFv</span><br><span class="line"></span><br><span class="line"># ReplyActions，快速回复</span><br><span class="line">https://www.123684.com/s/vgn0Vv-s9wFv</span><br><span class="line"></span><br><span class="line"># PowerSettings，在设置App中添加电源选项</span><br><span class="line">https://github.com/NightwindDev/PowerSettings</span><br><span class="line"></span><br><span class="line"># SettingsWiFiPassword，查看已连接过的WiFi密码</span><br><span class="line">https://github.com/NightwindDev/SettingsWiFiPassword</span><br><span class="line"></span><br><span class="line"># ShimaStyle，通知上岛</span><br><span class="line">https://github.com/34306/ShimaStyle</span><br><span class="line"></span><br><span class="line"># LSNoSwipe，禁用锁屏滑动方式打开相机</span><br><span class="line">https://github.com/dayanch96/LSNoSwipe</span><br><span class="line"></span><br><span class="line"># Looky，锁屏通知免提，全屏显示通知</span><br><span class="line">https://pan.quark.cn/s/74a419bdd036</span><br><span class="line"></span><br><span class="line"># Jikan，锁屏显示预估充满电剩余时间</span><br><span class="line">https://github.com/waruhachi/Jikan</span><br><span class="line"></span><br><span class="line"># timelefted，锁屏显示充满电剩余时间</span><br><span class="line">https://github.com/34306/timelefted</span><br><span class="line"></span><br><span class="line"># Aerial，分屏</span><br><span class="line">https://pan.quark.cn/s/b0e2c2faab73</span><br><span class="line"></span><br><span class="line"># Planetes，应用启动器</span><br><span class="line">https://pan.quark.cn/s/a93356272d02</span><br><span class="line"></span><br><span class="line"># AniTime，动漫锁屏时钟</span><br><span class="line">https://pan.quark.cn/s/0f223f211d3a</span><br><span class="line"></span><br><span class="line"># Floaty，通知气泡</span><br><span class="line">https://pan.quark.cn/s/1d53c1c2cab9</span><br><span class="line"></span><br><span class="line"># Rose，触感反馈</span><br><span class="line">https://github.com/Lessica/Rose</span><br><span class="line"></span><br><span class="line"># Doodle，使用涂鸦解锁iPhone</span><br><span class="line">https://pan.quark.cn/s/4ec615e1919b</span><br><span class="line"></span><br><span class="line"># N95，给音乐封面添加遮罩</span><br><span class="line">https://pan.quark.cn/s/c2a1e79eaf13</span><br><span class="line"></span><br><span class="line"># SmartBattery，按需开启低电量模式</span><br><span class="line">https://pan.quark.cn/s/c9f28fe8bd30</span><br><span class="line"></span><br><span class="line"># 通话背景，自定义来电通话背景</span><br><span class="line">https://pan.quark.cn/s/6a7c319cf5a4</span><br><span class="line"></span><br><span class="line"># TrollDecryptJB，允许低系统安装要求高系统应用的砸壳工具</span><br><span class="line">https://github.com/34306/TrollDecryptJB</span><br><span class="line"></span><br><span class="line"># Deb备份</span><br><span class="line">https://pan.baidu.com/s/18Kr9bvLt6_7X2zkjJgXVxg?pwd=i2r9</span><br><span class="line">https://pan.baidu.com/s/1AHqn6osPVHSxtSuPQaabSA?pwd=6rsu</span><br><span class="line">https://www.123pan.com/s/vgn0Vv-ZThFv.html</span><br><span class="line">https://www.123pan.com/s/vgn0Vv-XchFv.html</span><br><span class="line"></span><br><span class="line"># MilkyWayReborn，分屏插件</span><br><span class="line">https://github.com/34306/MilkyWayReborn</span><br><span class="line"></span><br><span class="line"># DuoBar，基于iPhone Duo风格的信号电池环</span><br><span class="line">https://github.com/34306/DuoBar</span><br></pre></td></tr></table></figure>
+
+<h1 id="插件操作"><a href="#插件操作" class="headerlink" title="插件操作"></a>插件操作</h1><h2 id="重置插件设置"><a href="#重置插件设置" class="headerlink" title="重置插件设置"></a>重置插件设置</h2><p>用Filza删除&#x2F;var&#x2F;mobile&#x2F;Library&#x2F;Preferences中的对应plist文件即可。 </p>
+<h2 id="插件出错排查"><a href="#插件出错排查" class="headerlink" title="插件出错排查"></a>插件出错排查</h2><p>若安装的插件不兼容或者冲突，一般会进入安全模式。此时打开 Sileo 卸载有问题的插件即可。</p>
+<p>可使用 PowerSelector 一键进入安全模式。</p>
+<h1 id="参考教程"><a href="#参考教程" class="headerlink" title="参考教程"></a>参考教程</h1><blockquote>
+<p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/WpSy6G7vIYFWS0PmbhDXgQ">iOS 15.4.1 Derootifier 更新，转无根插件</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/hmhS82ldAPGz13SrvdDXlg">iOS 系统，通知上岛，终于来了，免费</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/LKNRCtao1hJ904z7GBd3RA">iOS 系统，新版，通知上岛，免费</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/IJAs_AWQGgFUllICKsMkMA">iOS 系统，网络管理，重生</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/Qgg-YsbZ2qxRByP3BvLOwQ">无需更新系统，iOS 16 锁屏音乐播放器</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/5bDN0I2yoVoEE3z_fNzEhw">iOS 系统，巫师，神奇切换器</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/kpO4zbZx_jf-eaAIwnTUwQ">iOS 系统，巫师，神奇切换器</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/TgPBUlJ6hA6hB47LKbFYXA">iOS 系统，新版 OCD，Dotto 重生</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/jPYZSmac9A982G47oog4Bw">iOS 系统，经典，复活</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/mPAYZHpTyowD6-cgkm-DrA">iOS 系统，保护你的 iPhone</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/DPUNePAuUqr7wc15YCRyOA">iOS 系统，新玩具，泡泡应用</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/9Fozz0htLjFJIMzZKalnuA">iOS 系统，IAmLazy 一键备份，就这么简单</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/qgDeqCa4bmIZO_Mb42ylZA">iOS 系统，让 iPhone 续航更持久</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/P-Tq4LH5w_RHe6ulSY3BAQ">iOS 系统，KuKu，重生</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/fu4GwHb22wV9wTugeTS4kQ">强，分屏神器随意切换</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/8aXpTlDo9o924uG1_4otkw">大神被诏安，苹果给的实在是太多了</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/nMf9dsdkYUcc74h7sAsgZA">iOS 15.x SaiGon 越狱更新，离有根接近</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/U4oQJVB-dOhNTfo2oCLooA">iOS 系统，专业歌词，卡拉OK，中文免费</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/dyslnxm8WUQlaYXhbnlbAQ">iOS 系统，浏览器手势，便捷神器</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/TZegOgeQQ4yBz147n6iD-g">iOS 系统，增强神器，终于来了，好用</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/3_rDkLlOd4yoZfKYvDLyqw">iOS 系统，灵动通知，现已发布，丝滑</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/YZalAF-psZc05IksHbzevg">iOS 系统，智能旋转，好用</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/N18_xeLW6ERG-8qTqEQyTw">iOS 系统，新玩意，Ring</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/HQOalFFFihh2bsHCX92g-Q">iOS 系统，彩虹信号</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/cmhK9IgrbsYoknVPqoa-qA">iOS 系统，一键清除后台，免费</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/skVXzhdfBzOheA16PJNSbA">iOS 系统，智能通知，终于来了</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/0IVd_KbPOxc8HugXw4c1zw">iOS 系统，酷CC，完全免费</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/MG4ilT2szAIuCx09xFrX0Q">iOS 系统，通知聚合，漂亮，重生</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/FAlH-OJY9pqVQE69HkM_iw">iOS 系统，通知归纳，复活</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/x6o1CxrpmxZS_AKw6twWeQ">iOS 系统，超强山猫，终极定制</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/KPnCZGIzGjwz4yzvyRm1AA">iOS 系统，老牌分屏神器，复活，免费</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/83NwvHGvrPnat2JfScHypQ">iOS 系统，一键单独静音 App，快速方便</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/FlIRiQsf7GMNSCipOX_Mzw">iOS 系统，新玩意，寿司</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/gmE_tbMuwVhOlIMUQfBH0A">iOS 系统，简单时间，效果不错</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/lO4QUi5t0QOayFKEnJ_e0w">iOS 15 系统，Freya 越狱发布，手机端，无需电脑</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/iumYTvAg59zTfw9CZ_OfWQ">iOS 系统，长蛇座，菜单 App 快捷</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/OnXArgrCST81xFdLL2HHhQ">iOS 15 系统，新越狱工具发布</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/2w9XBSYPo7iplrDIhacjZg">iOS 系统，Vē，通知记录，全部</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/QazBuU0vS1h1xvAgbpdiwA">iOS 系统，砸壳，完整权限</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/TnhjRLBJb07IqqFLq2bdZg">iOS 16.6.1 TrollPad 后台分屏已发布</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/zSZTNRIGDGVfwYiXjkHmLQ">iOS 系统，App 堆栈，终于来了</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/AzWKXwpXyk5r-1UJewEcRw">iOS 系统，全局替换，神器？</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/O0jYtJevqlvDD7ZV7CW64w">更新了！iOS 16.x LCT 通话翻译，不怕听不懂</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/pm4OONErIvjqIuVUw6-V6w">iOS 系统，一键长截图，终于来了，独立使用，完全免费</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/4W--zjn9KhVyuDFuMsiL8Q">iOS 系统，Mitsuha 现已复活</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/buJ1b3PzLmxn3-_ZIq51AA">无须刷机，破解iPhone访问限制密码方法</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/ZB-RdZmZBbKp4LcCKC9Tow">iOS 系统，全新控制中心，终于来了</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/i0ViSJ2e8zbZ2ib4mpguwg">iOS 系统，IPA 下载器，完全免费</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/P8kuxCVVbko6SPegTH512g">iOS 系统，老设备一键灵动岛，完全免费</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/wbFuW40JrKVuINk0R0v75g">iOS 系统，Mochi15 锁屏音乐，已经免费</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/N55JDSXC_7CusZYzjcpebg">iOS 系统，智能网络，增强 WiFi 信号</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/QOwYPFBHEgCgU9jxyK_FNw">iOS 系统，锁大师，现已上架 Havoc 源，免费</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/gcsH0URHsh4z9awUIliP3Q">iOS 系统，新的精美控制中心，必看</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/-tvVsysm4-IcfS908bZD2g">iOS 16.6.1 新快捷插件，超级便捷</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/gd9MpAeWCgEGTLCaihX1ew">iOS 系统，tvOS 风格弹窗，完全免费</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/TQAxvrUhZYKPy-X7XaygOQ">iOS 系统，耳目一新</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/p3iVl7A6byCKIlip4wyyVA">iOS 系统，自定义锁屏，iOS 16 样式</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/nWj5k6kep8F07tuABfNh-g">iOS 系统，归类，顶图，新样式</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/SSYXT7gAnHCWU2-Nx7sKjg">大神宣布，全部免费</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/fue2BvyCnxJwiyDYyYp1oQ">iOS 系统，一键更改 App 版本，完全免费</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/Fh4nLBx5xXG7qBADVCoOKw">iOS 系统，键盘增强，完全免费</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/buF4WXfLffbQXRBgwIEQ2w">iOS 系统，一键清除后台，两款，完全免费</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/a52lAZOAU_0eUZussSil4A">iOS 系统，iPhone 熄屏显示，炫酷</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/WZ6zOGvSO5JvCBxh1tGqEQ">iOS 系统，轻量级剪贴板神器，完全免费</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/3aokPB-iMBQ-18QlBzLksg">iOS 系统，iPhone 分屏神器，现已免费</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/djagf9zvDL2c0e--wh1sZg">iOS 系统，一键隐藏，保护隐私</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/9eSKpU4UcaC8MTn-RhyAlA">iOS 系统，照片加锁，保护隐私，现已免费</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/i_N7eFDM1f-uZIqZpOSfEg">iOS 系统，卡片计算器，前端悬浮显示</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/gew66tNDWV0fQXxKBb-vmg">iOS 系统，像 iPad 一样分屏，终于来了，免费</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/tXfKj3_HgZB4frYFQ4dPww">iOS 系统，电池、亮度、音量百分比，清除角标，快速控制中心，完全免费</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/F8_flUzRjaQhyUg6fT9tNQ">iOS 系统，截图神器，详细使用</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/WUWIdWcWB1lwKMfvUr4CtQ">iOS 系统，真正的 iPhone 通话录音，就这么简单</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/I1kZRanmJ-AJ0XAvlytSTg">iOS 系统，老设备立刻拥有灵动岛，来了</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/6JJ4kDy4r459QK3HLXyG2Q">iOS 系统，弹窗自适应，独立设置，录像暂停，Dock 动图，完全免费</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/_O6ZMCZXneX56QzBosreug">iOS 系统，真后台来了，完全免费</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/dPqO2AgnIMbOFd7Bi46vOw">iOS 系统，终于来了，分词大爆炸，完全免费</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/1X16PvIXr7I3sUCp4VhR7w">iOS 系统，终于支持了，自定义桌面布局，完全免费</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/RvrDbrBdhT-Q_ut_ky-ZoQ">iOS 系统，我的 iPhone 下雪啦，清凉</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/MjA6oIQlPu54BJ7kaAvjIw">iOS 系统，视频播放器手势，完全免费</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/_kD65DEKCcCGtFh6WorJZw">iOS 系统，iPhone 来电自动应答，语音信箱</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/eDvNKbSDuvAuO8s3nhyrzQ">iOS 系统，给隐藏照片加锁，保护隐私</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/VxrfG_IMyJkOYxY9s7e5zA">iOS 系统，分屏神器，终于来了，完全免费</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/OUj0C7_-ssvjkJMXeTXPdQ">iOS 系统，接听振动，角标美化，状态栏日期和时间，完全免费</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/szIA7ASYdH0VWrRjeQV7xw">iOS 16.2 AppSync 插件更新，可以任意安装IPA</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/RXv3JAiom4K1rnK3W_U8MA">iOS 系统，让 iPhone 使用 tvOS 精美弹窗</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/lewysejGGbpwA87h0TTG5w">iOS 系统，漂亮锁屏，别具一格</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/p0nLRsMwnku0oxJen3XprA">iOS 系统，功能丰富，必备神器，完全免费</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/mZg28Cu6X_VUo_2ABSmk1w">iOS 系统，动画加速，飞速体验，免费</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/Xu3zfZwp9lIYtxvcPA6NJQ">好东西！iOS 16.5.1 新的分屏插件</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/ligvymOcyvnOy-TYy_yVpg">iOS 系统，全新触摸，中文，免费</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/A30VyA5M-RwlPG8VpdYkGQ">iOS 系统，Touch-Viz，漂亮，内有福利</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/L_-UQ4Eds90dZObqTh0WoQ">iOS 系统，必备神器，功能丰富</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/9H1SDdrU5BUZiCh_pvmLLQ">iOS 系统，增强版，中文，免费</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/ETJQ4RAEimW_yoO677vlTQ">iOS 系统，韦尔西纳，测试一下</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/1e1zT3l82OpV787B4DCQ2g">iOS 系统，CopyVault，好用</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/nRNoXhFtXZp7JUaKO52Brg">iOS 系统，iPhone 熄屏显示，新鲜</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/yAwYNtCUej1RmVMI78Tj5Q">在 iPhone 上养一只可爱的小猫，有趣</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/oyFHcmKanTsznQho6UNMfQ">iOS 系统，漂亮的计时器和闹钟，现已免费</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/yFlqh8mhRNi2QWZ1F40X1Q">iOS 系统，iPhone 通话变声器</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/j7Mr4tD4e_wjbyCUWg8KMQ">iOS 系统，动画加速，纵享丝滑</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/9HmfhMYfq_0KNNl1ct2t9A">iOS 系统，快速启动神器，丝滑</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/LdtVlkrCD7-NBBQ7qW-IsA">iOS 系统，超酷动态视频壁纸，完全免费</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/5P8bmTSbnkChQF3F3uJePQ">iOS 系统，运行时间，一键截图，锁屏天气，完全免费</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/I8yXnoW5gY0908uOUgFVYw">iOS 系统，功能强大，保护隐私</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/7atDcp31oCJZZVDgnhFtBg">iOS 系统，简洁好用的程序锁，免费</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/KecTqxZ-Unabb6ARu3toBQ">iOS 系统，去除红点，去除资源库，录屏勿扰，复制通知，图标文件夹</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/m-UVmt0uggHyD7I6_8TYxA">iOS 系统，让 iPhone 快速返回，非常方便</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/vQpyIPIyGY80DOJ2KOe1fg">iOS 系统，已安装插件，提取和备份 deb</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/7q4zS2mpFX2DRGxrjwqbaA">iOS 系统，设置归类，设置顶图，就这么简单</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/xpwCCukt4O5VWP3cnXBixA">iOS 系统，炫酷跑马灯，完全免费</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/_4eThM51DYngTEjxcsKRUA">iOS 系统，自定义文件夹，支持批量拖放，中文菜单</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/U9ahH9U06lYYYa3yMv8xEg">iOS 系统，控制中心一键定位，一键注销，迷你播放器，免费</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/WGF1iK9QmUJQRgVDoUqLyg">iOS 系统，炫酷翻页特效，重生</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/LoeQYWJCKRAov-DXZ7wLHA">电池百分比，iOS 16 样式，完全免费</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/qQpviEqnfhXfL-1tyBneqQ">仿 iPhone 12 充电动画来了，旧款设备也能实现</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/gyoD4gOr3Iwn6vnOgHreIQ">iOS 13 仿 14 插件，越狱设备可试</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/nKzvEM2fIscdp0Wdlqprug">iOS 系统，控制中心换个图标，有趣</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/_ctkLwa00Vuh-IPbppx7DA">iOS 系统，iPhone 水特效，清凉</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/9eEgZCNwp2l2jGbixECdCA">大神去世！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/QEJev2pngW595b2YalJZcw">iOS 系统，增加小组件，音量控件，触摸轨迹，V指示器</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/2qGFFYJTfQFO-3WhfWOv3w">iOS 系统，让控制中心更好用</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/d3rQlXgBi6yUHLYaR7dFxQ">iOS 系统，电源增强，完全免费</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/bNU5OMIzpYcxWKz-plXy4Q">iOS 系统，下载 deb，提取 dylib 文件</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/QtIyEdHQs0xaU-lwFzz2Gg">来啦！全新 iOS 16.6.1 启动灵动岛，可以下移显示</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/wOdmdHV-c7dTBMvfafbCDw">iOS 16.6.1 颠倒显示，实现无刘海显示</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/HWtxgeob9SiuF-kiEeZwxA">大神更新，老牌神级，现已支持</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/mNjjfCJT8i5-frfvxtw_JQ">无需升级 iOS 18，体验新功能，第一期</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/6u4ijH_kdJObZ6D96kSPBg">iOS 系统，精美控制中心，完全免费</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/7yPvxAXQo64eqb-ytT5HEw">iOS 系统，继续，控制</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/RbNw_DeCROx6nNFGLKVJdw">iOS 系统，角标，个性化角标</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/B9VxGRXX_o803jwBnNJAlA">iOS 系统，一键换号，来电拒接，取消静音，计算历史，备份安装包</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/XcaRhBeFUiQloLsYMNxpjA">iOS 系统，锁屏秒数，评论评分，状态栏网速，同时播放，自由深色</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/4V9v4fkKp4-QdfSeK5HwBQ">系统数据，查看详细</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/PPxn4cm_e9mZ_ZMSyJI1kQ">iOS 系统，语音免跳转，移除小组件背景，迷你横幅，环境光切换，独立设置</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/h9k298Yf7XwYg5BkbkLkmQ">一键透明</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/NqAHwQ3osTT554lkkOzehA">图标随意摆，终于来了</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/4jc7XqYDaWjygjnrGHkqfw">新玩法，无需升级 iOS 18 系统</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/2IoMgsPUtw_KEWPBgpqokQ">CC18</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/AZXHdcDyIkyscLOZGZgw0Q">小草，终于重生</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/lzNyegaJs1c-2XMSWdQ5Ow">时光机</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/-_4KYfb7cD92M-6Z3D7ATA">移除电量低于20%弹窗</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/2N1p-zeb8-to2OfDgaXbzQ">实用，免费！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/6TOE5mzlksU2L464TekALA">一大波！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/x13r70Cw5dNmfYhjxX5m6w">速度，无需升级 iOS 18.1 系统</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/b75d8mDoTN8SM37qqQ5z-w">CCBorder</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/4CXLdgvM6kUNeZqXLPYmnA">神器，永生者！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/qYrfrFd-kE5hRtr0thIdUg">iOS 13.4.1 免越狱改X手势，Sileo 再次更新</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/eDl_Og4I-nFotAgNwp2AnA">iOS 系统，主题美化，真主题，抢鲜使用，无需越狱，免费</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/Jc7ou0mo4yB5_SMiXOw6KA">iOS 系统，通知归纳，简洁美观</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/PbTZM37HmOShWP7QS7_B9g">iOS 系统，一键振动，禁用资源库，自定义运营商，自动解锁，完全免费</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/MeqS0proFrb5CHZ1LrNWAw">iOS 系统，新的 iPhone 分屏神器，众享丝滑</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/CWGHr0mO5YOcHvcPP0-DgA">iOS 系统，自定义锁头，漂亮</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/DZZxAcw8lLvczs-8rUcBMQ">iOS 系统，新一代截图神器，来了</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/QQgXWmQiGO5kCLsMkH1plw">iOS 系统，iPhone 熄屏显示，精美</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/8HUs0mvFWZ5-ktek1YrxmA">iOS 系统，计算历史，角标，去除，勿扰增强，插件 Hub，完全免费</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/lSE0PSKA4PT09ChOrEwRRw">iOS 越狱，官方源，作者源，推荐大集合</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/GkZDxPiU7dBJHmTCFP1q2g">分享三款插件，你一定会喜欢</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/dmPGwIi6K-hkM-KayaDvFQ">分享二款实用插件，你一定会喜欢</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/7FFxbg62JpPv9SLtEK2xXQ">省电插件已经更新，越狱已经修复</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/q9yuPIOh0nl4hhoRo7j3AQ">iOS 13 也能享用 iOS 14 新功能，赶紧试试</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/AwNF8CjL2HmxH_dQ5-RJ7A">05.05 ｜ 近期插件更新，速看</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/5dg5MCJ6QgVZnIU-4CL4Gg">超爽！iOS 15.1 MilkyWay2 分屏，含安装教程</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/FabYhz1LNwgic41A13kQdA">IOS11.2~11.3.1系统美化软件已发布，你会喜欢吗？</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/r6KxWQsuSBh72w6b4X21Sg">iOS 系统，deb 备份，支持一键备份全部</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/4S3-4qV4SopGeTwA7lCCpw">真的来了，iOS 15&#x2F;16 灵动半岛插件，确实有灵动</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/VadXLLO9iBKMnUN507VHxQ">iOS 系统，一键抠图神器，无需升级 iOS 16</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/jUTM2lVhOSLWBdr1HiMQQQ">iOS 系统，带上皇冠，终于来了</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/k81Vg0MjJJKnvfdQ9h9JUw">近期插件更新，看看</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/h3b5_npq65eCjks5y5LfOw">iOS 系统，自定义 Dock 栏摆放数量</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/qZ0Gj64bHNqfNmZpocSyBQ">iOS 系统，翻译神器，详细使用</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/beSu7v8Q_xXDY-yqHsYdGA">iOS 系统，伴着音乐入睡</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/4bmOb5UjTuPKAD4gHAtIWg">无需升级 iOS 18，体验新功能，第二期</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/VoZGTl5iwe98tlzrKThEfg">分享插件：55款插件一定有你喜欢的</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/-MEXxPfLPctloyzIH6FG0A">新玩法，Centra！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/ZWW1W5h2RT0o-cIyyck3hw">神器，终于来了</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/StqxCWBQUR-YfutVa-rUQQ">重生，免费</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/5JJ8aCAVlES54fXkhkzhlg">新玩具，桑杰！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/xGgeWpEPdBZ7DkJSLY0s8g">EmoZoom，无需升级 iOS 18.1 系统</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/ZA_Vpt8ySW3XqC4anIOpGA">iPhone 一秒变手表</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/zxIL6ATqVIv7IJwtVNk1jw">Shijima</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/4XHby9ytB_jdIW0hljl0ew">ReplyActions</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/-WOtLpvIBPNDX00paj-ITg">SquidExtender，好用</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/s6wCAwXLAfLygl_d7lsXHA">LockMoji15+</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/kBqxfzGUEp3PwBdAfP2DgQ">炫酷 ！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/tJ5hwTqtJiY8_T2zaAtZUA">音乐壁纸 ！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/lgX4dweSn3xTgiq7VOVlKw">LockTouchX，无需升级 iOS 18 系统</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/TXEfw1jFycCiajoI0aanaA">计算，增强！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/dJJJ08kmAwNvinLWmw5jvw">Pokébox 重生</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/n5wZeVnjYgvX7IUMqA5kcg">去除设置红点，去除未知部件！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/Ad8mBzyxR9rZI5LEfoA7xQ">PowerSettings !</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/8Sa7V_YCwto2aWr8u9mFgg">WiFi 密码！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/pve2_k_1UJuH3ix__jWEPw">定时维护！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/yoRmPFgNC2wk2xohGf4jvA">神器！低系统，安装要求高系统的应用！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/H7wNa5_8LsfcW4GR0w3AmQ">通知上岛，免费！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/602YcRcUdcksicSEcVhQqA">CalculatorConverter，无需 iOS 18！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/_omk4SkJBRrRcjoi16gB1w">Analog！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/x2jsrWI6GQx7z_jX0tqNjQ">Floaty！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/7hIEdSu_zF7LDQCNPpipAg">Vitreux  更新 1.2 版本！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/olDDIriidEISdyKJ0Qboyg">AppCountSwitcher！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/i6UxgS8KaNT5cS25bkatVA">iPhone 一键变成5GA！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/3wH5VuPJwNPG6qeausYwsA">继续，清爽！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/9Xraken8VRPxoVHnD7djRg">Looky！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/HfH_HjiiO30Byb5iNFRM4w">今晚！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/bI6XMtxOXE7psFmkYYUTVQ">新玩具，Jikan！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/Sy-Yofkh51TlPhJv3Nl_oQ">让 iPhone 使用 iPad 切换器！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/sOqSzffRJjRe7YIxdvz6yg">WhiteCCBorders！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/sR8tomUmeWEzMxkKrkhTtA">Oh My Insets！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/Oyj9_oFRnR9Y6V_RwczS-w">呼吸角标！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/wGqKMNF4QZpOmr8jnyQoIw">现已免费，但有点迟！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/pSzZ8N9kxU2s0CBPMZWpUw">CC26！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/WXhhr1MfRdSFPMACslJ3Ng">Eneko！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/fGq-8R3_fivNHtsGkR9DSQ">MBX！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/mXCU9oVpSaXSdYH6gz8x3Q">控制给力！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/OOlAczUyGnePjKbAmjLyYQ">无需更新 iOS 19，体验新功能！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/D8iJ_EZLq-olwaSQy1DG7A">锁屏动画！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/Dl0n9ua_kgbVzPh8J1rvgQ">去除，清爽！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/2OcuCOwLBwfB6l3ZSpRXFg">日月开关！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/LwWO6XEKnv_AS6kcK85Y6Q">新增功能！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/yTnqjN3C_XH1istE-u6WMg">分屏新手势！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/QU98X7tCQrPwAgWr7vxCug">AniTime ！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/jid9bUnaV8WDe2x99Bj8SQ">更新+2！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/2bz5Tl0qH2uqXeGlOMAHbg">玫瑰，复活！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/DMXvTcW-szOwpF7PVKMc2Q">哈莱姆摇摆，重生！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/bFp4UtX8SNJ98pBScBbS2Q">让 iPhone 再战三年！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/NF0bbpUPeRdB2rOzl7u_7Q">解锁 iPhone！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/jP5KSvE1dnoCNsVKPyDHtg">大佬更新，最终版本！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/ZAK7XVYizVmVUvgJvcgC-Q">N95+旋转的艺术！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/5P0E_uP0xwbRwp5fN1lF7Q">智能电池！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/pp-4LFYYvbaHz8sRYPkI1w">单独控制 App 音量！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/OGu4tN1lvm4iBoOn8IFhmA">通话来电给力！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/yDhNjghIETDPS-Dbg0GqBw">插件之巅，独孤求败！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/rJKZmwdbhWfUYAgiRP9pkA">大佬正式发布！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/ITTktNCelTpuZ4hNAxoStw">iPhone 分屏，免费！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/4ZP5V6J_4ZC6vR89adbLsg">官方源，作者源，第一期</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/AHwhJu9uLSr-W9nNCLapMA">流弊，低系统，用上 iOS 18+ 控制！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/fpz7mK0N1UyJnHZEkQbWCA">Cydia 复活了！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/BxiaSpbNJhDWdnWHmazlzQ">神级，中文，免费！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/hxYekbyS60Y1C_Qaz1oaxA">老设备，一键用上 Duo 状态圆环！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/RaM5LmZZKUSuBxJl7k5aEw">无需更新系统，图标随意摆！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/KPAH05mRXvdMroEyo-vH2w">大佬宣布，现已免费！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/NT7x4zSXbIG45zujf2O8yg">全新七倍，无限续命，再见了掉签！</a><br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/PXYiBB27qYVPF4CoaVqk6g">无限续命，再见掉签！</a> </p>
+</blockquote>
+
+    </div>
+
+    
+    
+    
+
+      <footer class="post-footer">
+
+        
+
+
+        
+    <div class="post-nav">
+      <div class="post-nav-item">
+    <a href="/blog/posts/iOS-Downgrade-Guide.html" rel="prev" title="iOS 降级指南">
+      <i class="fa fa-chevron-left"></i> iOS 降级指南
+    </a></div>
+      <div class="post-nav-item">
+    <a href="/blog/posts/iOS-Jailbreak-Usage.html" rel="next" title="iOS 越狱使用指南">
+      iOS 越狱使用指南 <i class="fa fa-chevron-right"></i>
+    </a></div>
+    </div>
+      </footer>
+    
+  </article>
+  
+  
+  
+
+
+
+          </div>
+          
+
+<script>
+  window.addEventListener('tabs:register', () => {
+    let { activeClass } = CONFIG.comments;
+    if (CONFIG.comments.storage) {
+      activeClass = localStorage.getItem('comments_active') || activeClass;
+    }
+    if (activeClass) {
+      let activeTab = document.querySelector(`a[href="#comment-${activeClass}"]`);
+      if (activeTab) {
+        activeTab.click();
+      }
+    }
+  });
+  if (CONFIG.comments.storage) {
+    window.addEventListener('tabs:click', event => {
+      if (!event.target.matches('.tabs-comment .tab-content .tab-pane')) return;
+      let commentClass = event.target.classList[1];
+      localStorage.setItem('comments_active', commentClass);
+    });
+  }
+</script>
+
+        </div>
+          
+  
+  <div class="toggle sidebar-toggle">
+    <span class="toggle-line toggle-line-first"></span>
+    <span class="toggle-line toggle-line-middle"></span>
+    <span class="toggle-line toggle-line-last"></span>
+  </div>
+
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+
+      <ul class="sidebar-nav motion-element">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <!--noindex-->
+      <div class="post-toc-wrap sidebar-panel">
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#Repo"><span class="nav-text">Repo</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#Karen%E6%BA%90"><span class="nav-text">Karen源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Acreson%E6%BA%90"><span class="nav-text">Acreson源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Netskao%E6%BA%90"><span class="nav-text">Netskao源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%94%B5%E8%AF%9D%E5%8A%A9%E6%89%8B%E6%BA%90"><span class="nav-text">电话助手源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#opa334%E6%BA%90"><span class="nav-text">opa334源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Chariz%E6%BA%90"><span class="nav-text">Chariz源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#PoomSmart%E6%BA%90"><span class="nav-text">PoomSmart源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#SparkDev%E6%BA%90"><span class="nav-text">SparkDev源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Sileo%E5%AE%98%E6%96%B9%E6%BA%90"><span class="nav-text">Sileo官方源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#TIGI-Software%E6%BA%90"><span class="nav-text">TIGI Software源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#P2KDev%E6%BA%90"><span class="nav-text">P2KDev源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Havoc%E6%BA%90"><span class="nav-text">Havoc源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Limneos%E6%BA%90"><span class="nav-text">Limneos源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#alias20%E6%BA%90"><span class="nav-text">alias20源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#level3tjg%E6%BA%90"><span class="nav-text">level3tjg源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#iCraze%E6%BA%90"><span class="nav-text">iCraze源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Creature%E6%BA%90"><span class="nav-text">Creature源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#AnthoPak%E6%BA%90"><span class="nav-text">AnthoPak源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Dcsyhi%E6%BA%90"><span class="nav-text">Dcsyhi源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Sopppra%E6%BA%90"><span class="nav-text">Sopppra源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Nebbs%E6%BA%90"><span class="nav-text">Nebbs源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Lizynz%E6%BA%90"><span class="nav-text">Lizynz源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#SkyPian%E6%BA%90"><span class="nav-text">SkyPian源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Akusio%E6%BA%90"><span class="nav-text">Akusio源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#NoisyFlake%E6%BA%90"><span class="nav-text">NoisyFlake源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#b4db1r3%E6%BA%90"><span class="nav-text">b4db1r3源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Maxiwee%E6%BA%90"><span class="nav-text">Maxiwee源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#JunesiPhone%E6%BA%90"><span class="nav-text">JunesiPhone源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#RossDarker%E6%BA%90"><span class="nav-text">RossDarker源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Ginsu%E6%BA%90"><span class="nav-text">Ginsu源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Fouad-Raheb%E6%BA%90"><span class="nav-text">Fouad Raheb源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#uz-ra%E6%BA%90"><span class="nav-text">uz-ra源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#ZX02%E6%BA%90"><span class="nav-text">ZX02源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#ETHN%E6%BA%90"><span class="nav-text">ETHN源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#MERONA%E6%BA%90"><span class="nav-text">MERONA源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#iChitaso%E6%BA%90"><span class="nav-text">iChitaso源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#BigBoss%E6%BA%90"><span class="nav-text">BigBoss源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#wrp1002%E6%BA%90"><span class="nav-text">wrp1002源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%88%80%E5%88%80%E6%BA%90"><span class="nav-text">刀刀源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%80%81%E7%89%8C%E7%8C%AB%E6%BA%90"><span class="nav-text">老牌猫源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%B5%B5%E6%A5%A0%E6%BA%90"><span class="nav-text">赵楠源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#iKarwan%E6%BA%90"><span class="nav-text">iKarwan源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#CydiaGeek%E6%BA%90"><span class="nav-text">CydiaGeek源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#i0s-tweak3r%E6%BA%90"><span class="nav-text">i0s_tweak3r源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#0xkuj%E6%BA%90"><span class="nav-text">0xkuj源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#ugly-soul%E6%BA%90"><span class="nav-text">ugly-soul源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Nixuge%E6%BA%90"><span class="nav-text">Nixuge源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B9%8C%E8%B4%BC%E5%8A%9B%E9%87%8F%E6%BA%90"><span class="nav-text">乌贼力量源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Brend0n%E6%BA%90"><span class="nav-text">Brend0n源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#p0358%E6%BA%90"><span class="nav-text">p0358源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Skitty%E6%BA%90"><span class="nav-text">Skitty源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#MTAC%E6%BA%90"><span class="nav-text">MTAC源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#khanhduytran0%E6%BA%90"><span class="nav-text">khanhduytran0源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%89%BE%E9%94%8B%E6%BA%90"><span class="nav-text">艾锋源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#ethxnn88%E6%BA%90"><span class="nav-text">ethxnn88源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Sugiuta%E6%BA%90"><span class="nav-text">Sugiuta源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#udevs%E6%BA%90"><span class="nav-text">udevs源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#KingPuffdaddi%E6%BA%90"><span class="nav-text">KingPuffdaddi源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#dixtdf%E6%BA%90"><span class="nav-text">dixtdf源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#0xkuj%E6%BA%90-1"><span class="nav-text">0xkuj源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Nathan%E6%BA%90"><span class="nav-text">Nathan源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Little-34306%E6%BA%90"><span class="nav-text">Little 34306源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Install-Package-Files%E6%BA%90"><span class="nav-text">Install Package Files源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#c1d3r%E6%BA%90"><span class="nav-text">c1d3r源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%9B%B7%E9%94%8B%E6%BA%90"><span class="nav-text">雷锋源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#jjolano%E6%BA%90"><span class="nav-text">jjolano源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#rpgfarm%E6%BA%90"><span class="nav-text">rpgfarm源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#incendo%E6%BA%90"><span class="nav-text">incendo源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Pwn20wnd%E6%BA%90"><span class="nav-text">Pwn20wnd源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Twickd%E6%BA%90"><span class="nav-text">Twickd源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#kingmehu%E6%BA%90"><span class="nav-text">kingmehu源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#candoizo%E6%BA%90"><span class="nav-text">candoizo源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#ryleyangus%E6%BA%90"><span class="nav-text">ryleyangus源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#pixelomer%E6%BA%90"><span class="nav-text">pixelomer源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#tateu%E6%BA%90"><span class="nav-text">tateu源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Litten-Love%E6%BA%90"><span class="nav-text">Litten Love源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Johnzaro%E6%BA%90"><span class="nav-text">Johnzaro源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#MiRO92%E6%BA%90"><span class="nav-text">MiRO92源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Kurrt%E6%BA%90"><span class="nav-text">Kurrt源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Secura%E6%BA%90"><span class="nav-text">Secura源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Nexus%E6%BA%90"><span class="nav-text">Nexus源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Nepeta%E6%BA%90"><span class="nav-text">Nepeta源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#r333d%E6%BA%90"><span class="nav-text">r333d源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#xsf1re%E6%BA%90"><span class="nav-text">xsf1re源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Geometric-Store%E6%BA%90"><span class="nav-text">Geometric Store源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#PPSSPP%E6%BA%90"><span class="nav-text">PPSSPP源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#shiftcmdk%E6%BA%90"><span class="nav-text">shiftcmdk源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#evynw%E6%BA%90"><span class="nav-text">evynw源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#esquillidev%E6%BA%90"><span class="nav-text">esquillidev源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#kunderscore%E6%BA%90"><span class="nav-text">kunderscore源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#michyprima%E6%BA%90"><span class="nav-text">michyprima源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Dynastic%E6%BA%90"><span class="nav-text">Dynastic源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#revulate%E6%BA%90"><span class="nav-text">revulate源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#DGh0st%E6%BA%90"><span class="nav-text">DGh0st源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#fidele007%E6%BA%90"><span class="nav-text">fidele007源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#julioverne%E6%BA%90"><span class="nav-text">julioverne源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#DylanDuff%E6%BA%90"><span class="nav-text">DylanDuff源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#mumiantech%E6%BA%90"><span class="nav-text">mumiantech源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#vxbakerxv%E6%BA%90"><span class="nav-text">vxbakerxv源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#CP-Digital-Darkroom%E6%BA%90"><span class="nav-text">CP Digital Darkroom源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#dylv%E6%BA%90"><span class="nav-text">dylv源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#shepgoba%E6%BA%90"><span class="nav-text">shepgoba源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Ivano-Bilenchi%E6%BA%90"><span class="nav-text">Ivano Bilenchi源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#alex-png%E6%BA%90"><span class="nav-text">alex_png源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Jbrownllama%E6%BA%90"><span class="nav-text">Jbrownllama源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Aesthyrica%E6%BA%90"><span class="nav-text">Aesthyrica源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#R0wDrunner%E6%BA%90"><span class="nav-text">R0wDrunner源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#LonestarX%E6%BA%90"><span class="nav-text">LonestarX源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#abxyap%E6%BA%90"><span class="nav-text">abxyap源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Haoict%E6%BA%90"><span class="nav-text">Haoict源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#PXCEX%E6%BA%90"><span class="nav-text">PXCEX源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Alfhaily-APT%E6%BA%90"><span class="nav-text">Alfhaily APT源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#jpet26%E6%BA%90"><span class="nav-text">jpet26源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#unlimapps%E6%BA%90"><span class="nav-text">unlimapps源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Samg-is-a-Ninja%E6%BA%90"><span class="nav-text">Samg_is_a_Ninja源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#x4-applegate%E6%BA%90"><span class="nav-text">x4-applegate源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#xninja%E6%BA%90"><span class="nav-text">xninja源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#TheComputerWhisperer%E6%BA%90"><span class="nav-text">TheComputerWhisperer源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#hAcx%E6%BA%90"><span class="nav-text">hAcx源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#WilsontheWolf%E6%BA%90"><span class="nav-text">WilsontheWolf源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#cemck%E6%BA%90"><span class="nav-text">cemck源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#m156-nrkvv%E6%BA%90"><span class="nav-text">m156@nrkvv源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%97%81%E9%97%A8%E5%B7%A6%E9%81%93%E5%B0%8F%E4%B8%80%E7%99%BD%E6%BA%90"><span class="nav-text">旁门左道小一白源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Haoict%E6%BA%90-1"><span class="nav-text">Haoict源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Arya-06%E6%BA%90"><span class="nav-text">Arya 06源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#HackYouriPhone%E6%BA%90"><span class="nav-text">HackYouriPhone源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9C%9F%E7%9A%AE%E6%BA%90"><span class="nav-text">真皮源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#futur3sn0w%E6%BA%90"><span class="nav-text">futur3sn0w源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Deno%E6%BA%90"><span class="nav-text">Deno源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#CokePokes%E6%BA%90"><span class="nav-text">CokePokes源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Cydia%E8%B4%B4%E5%90%A7%E6%BA%90"><span class="nav-text">Cydia贴吧源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%B1%89%E5%A0%A1%E6%BA%90"><span class="nav-text">汉堡源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#PhucDo%E6%BA%90"><span class="nav-text">PhucDo源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#CoreUX%E6%BA%90"><span class="nav-text">CoreUX源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#iosdump%E6%BA%90"><span class="nav-text">iosdump源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B9%8C%E9%BE%99%E5%B7%A5%E4%BD%9C%E5%AE%A4%E6%BA%90"><span class="nav-text">乌龙工作室源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#DXCOOL223%E6%BA%90"><span class="nav-text">DXCOOL223源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Cachexiaa%E6%BA%90"><span class="nav-text">Cachexiaa源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Tinyapps%E6%BA%90"><span class="nav-text">Tinyapps源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-text"></span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Sparcave%E6%BA%90"><span class="nav-text">Sparcave源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#zSaaiq%E6%BA%90"><span class="nav-text">zSaaiq源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#huami%E6%BA%90"><span class="nav-text">huami源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#aReo%E6%BA%90"><span class="nav-text">aReo源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B0%8F%E7%8C%AB%E6%BA%90"><span class="nav-text">小猫源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Alo%E6%BA%90"><span class="nav-text">Alo源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#pulandres%E6%BA%90"><span class="nav-text">pulandres源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Hi%E5%AE%A2%E6%BA%90"><span class="nav-text">Hi客源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#rpetrich%E6%BA%90"><span class="nav-text">rpetrich源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#ReJail%E6%BA%90"><span class="nav-text">ReJail源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%A8%81%E9%94%8B%E6%BA%90"><span class="nav-text">威锋源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Dhinak%E6%BA%90"><span class="nav-text">Dhinak源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Sileo-Night%E4%BD%9C%E8%80%85%E6%BA%90"><span class="nav-text">Sileo Night作者源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#rob311%E6%BA%90"><span class="nav-text">rob311源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Luna%E6%BA%90"><span class="nav-text">Luna源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#NiceiOS%E6%BA%90"><span class="nav-text">NiceiOS源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#NoW%E6%BA%90"><span class="nav-text">NoW源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Randy420%E6%BA%90"><span class="nav-text">Randy420源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#nicho1asdev%E6%BA%90"><span class="nav-text">nicho1asdev源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#IArrays%E6%BA%90"><span class="nav-text">IArrays源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Luki%E6%BA%90"><span class="nav-text">Luki源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#fiore%E6%BA%90"><span class="nav-text">fiore源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#sourcelocation%E6%BA%90"><span class="nav-text">sourcelocation源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#DTCalabro%E6%BA%90"><span class="nav-text">DTCalabro源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#MirO92%E6%BA%90"><span class="nav-text">MirO92源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%B6%E5%AE%83"><span class="nav-text">其它</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%85%B6%E5%AE%83%E6%8F%92%E4%BB%B6"><span class="nav-text">其它插件</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%8F%92%E4%BB%B6%E6%93%8D%E4%BD%9C"><span class="nav-text">插件操作</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%87%8D%E7%BD%AE%E6%8F%92%E4%BB%B6%E8%AE%BE%E7%BD%AE"><span class="nav-text">重置插件设置</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%8F%92%E4%BB%B6%E5%87%BA%E9%94%99%E6%8E%92%E6%9F%A5"><span class="nav-text">插件出错排查</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%8F%82%E8%80%83%E6%95%99%E7%A8%8B"><span class="nav-text">参考教程</span></a></li></ol></div>
+      </div>
+      <!--/noindex-->
+
+      <div class="site-overview-wrap sidebar-panel">
+        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Payton"
+      src="/blog/images/avatar.gif">
+  <p class="site-author-name" itemprop="name">Payton</p>
+  <div class="site-description" itemprop="description">Somewhere leisure.</div>
+</div>
+<div class="site-state-wrap motion-element">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+          <a href="/blog/archives/">
+        
+          <span class="site-state-item-count">76</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+            <a href="/blog/categories/">
+          
+        <span class="site-state-item-count">12</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+  </nav>
+</div>
+
+
+
+      </div>
+        <div class="back-to-top motion-element">
+          <i class="fa fa-arrow-up"></i>
+          <span>0%</span>
+        </div>
+
+    </div>
+  </aside>
+  <div id="sidebar-dimmer"></div>
+
+
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        
+
+        
+
+<div class="copyright">
+  
+  &copy; 
+  <span itemprop="copyrightYear">2026</span>
+  <span class="with-love">
+    <i class="fa fa-comments"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">Payton</span>
+    <span class="post-meta-divider">|</span>
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-area"></i>
+    </span>
+    <span title="站点总字数">1.7m</span>
+    <span class="post-meta-divider">|</span>
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">26:03</span>
+</div>
+
+        
+
+
+
+
+
+
+
+
+      </div>
+    </footer>
+  </div>
+
+  
+  <script src="/blog/lib/anime.min.js"></script>
+  <script src="//cdn.jsdelivr.net/npm/pangu@4/dist/browser/pangu.min.js"></script>
+  <script src="/blog/lib/velocity/velocity.min.js"></script>
+  <script src="/blog/lib/velocity/velocity.ui.min.js"></script>
+
+<script src="/blog/js/utils.js"></script>
+
+<script src="/blog/js/motion.js"></script>
+
+
+<script src="/blog/js/schemes/pisces.js"></script>
+
+
+<script src="/blog/js/next-boot.js"></script>
+
+
+
+
+  
+
+
+
+
+  
+<script src="/blog/js/local-search.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+      
+
+<script>
+  if (typeof MathJax === 'undefined') {
+    window.MathJax = {
+      loader: {
+        source: {
+          '[tex]/amsCd': '[tex]/amscd',
+          '[tex]/AMScd': '[tex]/amscd'
+        }
+      },
+      tex: {
+        inlineMath: {'[+]': [['$', '$']]},
+        tags: 'ams'
+      },
+      options: {
+        renderActions: {
+          findScript: [10, doc => {
+            document.querySelectorAll('script[type^="math/tex"]').forEach(node => {
+              const display = !!node.type.match(/; *mode=display/);
+              const math = new doc.options.MathItem(node.textContent, doc.inputJax[0], display);
+              const text = document.createTextNode('');
+              node.parentNode.replaceChild(text, node);
+              math.start = {node: text, delim: '', n: 0};
+              math.end = {node: text, delim: '', n: 0};
+              doc.math.push(math);
+            });
+          }, '', false],
+          insertedScript: [200, () => {
+            document.querySelectorAll('mjx-container').forEach(node => {
+              let target = node.parentNode;
+              if (target.nodeName.toLowerCase() === 'li') {
+                target.parentNode.classList.add('has-jax');
+              }
+            });
+          }, '', false]
+        }
+      }
+    };
+    (function () {
+      var script = document.createElement('script');
+      script.src = '//cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js';
+      script.defer = true;
+      document.head.appendChild(script);
+    })();
+  } else {
+    MathJax.startup.document.state(0);
+    MathJax.texReset();
+    MathJax.typeset();
+  }
+</script>
+
+    
+
+  
+
+</body>
+</html>
